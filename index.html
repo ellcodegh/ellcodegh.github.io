@@ -1,0 +1,2953 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAFAEL — Muhammad Rafael Rasya Nasichun | Sistem Informasi UDINUS</title>
+<meta name="description" content="Portofolio Muhammad Rafael Rasya Nasichun (Rafael), mahasiswa S1 Sistem Informasi UDINUS Semarang. Fokus pada Analis Sistem, Perencanaan Strategis TI, ITSM, dan Pengembangan Web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700;1,9..144,800&family=Mona+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lime: #D2FF00;
+  --lime-deep: #B8E000;
+  --canvas: #F5F5F0;
+  --canvas-alt: #ECECE4;
+  --ink: #111111;
+  --muted: #555550;
+  --line-light: rgba(17, 17, 17, 0.13);
+
+  --dark-bg: #141612;
+  --dark-surface: #1C1F19;
+  --dark-surface-2: #242820;
+  --dark-ink: #F2F4EC;
+  --dark-muted: #9A9F91;
+  --line-dark: rgba(242, 244, 236, 0.12);
+
+  --font-display: "Fraunces", "Iowan Old Style", "Georgia", serif;
+  --font-sans: "Mona Sans", "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+body.no-scroll { overflow: hidden; }
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* =========================================================
+   CUSTOM CURSOR (Desktop fine pointer only)
+   ========================================================= */
+.cursor-dot,
+.cursor-ring {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform, width, height;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button,
+  body.has-cursor .hof-card {
+    cursor: none;
+  }
+  body.has-cursor .cursor-dot,
+  body.has-cursor .cursor-ring {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--lime);
+  transition: transform 0.12s ease, opacity 0.2s;
+}
+.cursor-dot.on-dark {
+  background: var(--lime);
+  box-shadow: 0 0 0 1px var(--dark-bg);
+}
+.cursor-dot.hidden { opacity: 0; }
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(17, 17, 17, 0.55);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: width 0.28s var(--ease-expo), height 0.28s var(--ease-expo),
+              margin 0.28s var(--ease-expo), background 0.25s, border-color 0.25s, opacity 0.2s;
+}
+.cursor-ring.on-dark {
+  border-color: rgba(210, 255, 0, 0.72);
+}
+.cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-color: var(--lime);
+  background: rgba(210, 255, 0, 0.18);
+}
+.cursor-ring.is-pill {
+  width: 78px;
+  height: 32px;
+  margin-left: -39px;
+  margin-top: -16px;
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+}
+.cursor-ring.is-down {
+  transform-origin: center;
+  border-width: 2.5px;
+}
+
+/* =========================================================
+   SCROLL PROGRESS BAR
+   ========================================================= */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--lime);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* =========================================================
+   PRELOADER ("LOAD RAFAEL")
+   ========================================================= */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  transition: transform 0.85s var(--ease-expo), visibility 0.85s;
+}
+.preloader.done {
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+.preloader-mark {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.preloader-mark em {
+  font-style: italic;
+  color: var(--lime);
+}
+.preloader-track {
+  width: min(260px, 65vw);
+  height: 3px;
+  background: rgba(242, 244, 236, 0.14);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.preloader-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--lime);
+  transition: width 0.55s var(--ease-expo);
+}
+.preloader-sub {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+  font-weight: 500;
+}
+
+/* =========================================================
+   KINETIC ROLLING TEXT
+   ========================================================= */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  position: relative;
+  line-height: 1.15;
+}
+.roll .ch {
+  display: inline-block;
+  position: relative;
+  transition: transform 0.42s var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 18ms);
+}
+.roll .ch::after {
+  content: attr(data-c);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  color: inherit;
+}
+.roll-trigger:hover .roll .ch,
+.roll-trigger:focus-visible .roll .ch {
+  transform: translateY(-100%);
+}
+
+/* =========================================================
+   FLOATING NAVIGATION BAR
+   ========================================================= */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  padding: 18px clamp(18px, 4vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+  transition: padding 0.35s var(--ease-expo);
+}
+.nav > * { pointer-events: auto; }
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 245, 240, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line-light);
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.nav.on-dark .nav-brand {
+  background: rgba(20, 22, 18, 0.84);
+  border-color: var(--line-dark);
+  color: var(--dark-ink);
+}
+.monogram {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: -0.05em;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-expo);
+}
+.nav.on-dark .monogram {
+  background: var(--lime);
+  color: var(--ink);
+}
+.nav-brand:hover .monogram { transform: rotate(-6deg) scale(1.05); }
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.brand-text strong {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.brand-text span {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.nav.on-dark .brand-text span { color: var(--dark-muted); }
+
+.nav-links-desktop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 245, 240, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line-light);
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.nav.on-dark .nav-links-desktop {
+  background: rgba(20, 22, 18, 0.84);
+  border-color: var(--line-dark);
+  color: var(--dark-ink);
+}
+.nav-links-desktop a {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background 0.25s, color 0.25s;
+}
+.nav-links-desktop a:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-lime {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 0.3s var(--ease-expo), background 0.25s;
+}
+.btn-lime:hover {
+  background: var(--lime-deep);
+  transform: translateY(-2px);
+}
+.btn-lime svg { width: 14px; height: 14px; transition: transform 0.3s var(--ease-expo); }
+.btn-lime:hover svg { transform: translate(2px, -2px); }
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 0.3s var(--ease-expo), background 0.25s, color 0.25s;
+}
+.btn-dark:hover {
+  background: var(--lime);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.btn-dark svg { width: 14px; height: 14px; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 10.5px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 0.3s var(--ease-expo), background 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--lime);
+  transform: translateY(-2px);
+}
+.btn-outline svg { width: 14px; height: 14px; }
+
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--dark-ink);
+  border: 1.5px solid rgba(242, 244, 236, 0.28);
+  padding: 10.5px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 0.3s var(--ease-expo), background 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn-outline-dark:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+  transform: translateY(-2px);
+}
+.btn-outline-dark svg { width: 14px; height: 14px; }
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background 0.25s, color 0.25s;
+}
+.nav.on-dark .menu-btn {
+  background: var(--dark-surface-2);
+  color: var(--dark-ink);
+  border: 1px solid var(--line-dark);
+}
+.menu-btn:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+.menu-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 16px;
+}
+.menu-bars span {
+  display: block;
+  height: 1.8px;
+  width: 100%;
+  background: currentColor;
+}
+
+/* =========================================================
+   FULLSCREEN MENU DRAWER
+   ========================================================= */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  padding: clamp(24px, 5vw, 56px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 0.7s var(--ease-expo), visibility 0.7s;
+}
+.drawer.open {
+  transform: translateY(0);
+  visibility: visible;
+}
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 18px;
+}
+.drawer-close {
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.drawer-body {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 24px 0;
+}
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.drawer-nav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6.5vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--dark-ink);
+  transition: color 0.25s, transform 0.4s var(--ease-expo);
+}
+.drawer-nav a .idx {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--lime);
+}
+.drawer-nav a:hover {
+  color: var(--lime);
+  transform: translateX(14px);
+}
+.drawer-info {
+  border-left: 1px solid var(--line-dark);
+  padding-left: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.drawer-info h4 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--lime);
+}
+.drawer-info p, .drawer-info a {
+  margin: 0;
+  font-size: 15px;
+  color: var(--dark-muted);
+  display: block;
+  line-height: 1.7;
+}
+.drawer-info a:hover { color: var(--lime); }
+.drawer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--line-dark);
+  padding-top: 18px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+}
+
+/* =========================================================
+   CONTAINER & CONTOUR LINES
+   ========================================================= */
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 44px);
+  position: relative;
+  z-index: 2;
+}
+
+.contour-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.contour-bg svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.45;
+}
+
+/* =========================================================
+   HERO SECTION — ASYMMETRIC EDITORIAL SPLIT WITH PORTRAIT
+   ========================================================= */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding: 118px 0 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.telemetry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line-light);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.telemetry-strip .live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.telemetry-strip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 3px var(--lime);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.48fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(32px, 5vh, 60px) 0;
+}
+
+/* Editorial Portrait Card */
+.hero-visual {
+  position: relative;
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: contrast(1.04) saturate(0.92);
+  transition: transform 0.7s var(--ease-expo), filter 0.5s;
+  z-index: 0;
+}
+.hero-visual:hover .hero-photo {
+  transform: scale(1.04);
+  filter: contrast(1.06) saturate(1.05);
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 22, 18, 0.92) 0%,
+    rgba(20, 22, 18, 0.34) 36%,
+    rgba(20, 22, 18, 0.08) 68%,
+    rgba(20, 22, 18, 0.45) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-visual-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 244, 236, 0.92);
+  position: relative;
+  z-index: 2;
+}
+.hero-visual-top .pill-dark {
+  background: rgba(20, 22, 18, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(242, 244, 236, 0.14);
+}
+.hero-visual-top .yr {
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.08em;
+}
+.hero-visual-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid rgba(242, 244, 236, 0.18);
+  padding-top: 14px;
+}
+.hero-visual-foot .id-name {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--dark-ink);
+  line-height: 1.1;
+}
+.hero-visual-foot .id-sub {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-top: 4px;
+  font-weight: 700;
+}
+.hero-visual-foot .coord {
+  text-align: right;
+  font-size: 11px;
+  color: rgba(242, 244, 236, 0.78);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.hero-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 7.6vw, 6.7rem);
+  font-weight: 700;
+  line-height: 0.89;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.hero-title .line {
+  display: block;
+}
+.hero-title .italic-lime {
+  font-style: italic;
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.hero-title .italic-lime::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -6px;
+  bottom: 0.08em;
+  height: 0.24em;
+  background: var(--lime);
+  z-index: -1;
+  border-radius: 3px;
+}
+
+.hero-lead {
+  margin: 28px 0 0;
+  max-width: 580px;
+  font-size: clamp(16px, 1.55vw, 19px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.hero-lead strong { color: var(--ink); font-weight: 600; }
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  width: 100%;
+}
+
+.hero-sig {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-sig svg { width: 118px; height: 38px; }
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-light);
+}
+.stat-cell {
+  padding: 22px 20px;
+  border-right: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.3s;
+}
+.stat-cell:last-child { border-right: 0; }
+.stat-cell:hover { background: rgba(210, 255, 0, 0.22); }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+/* =========================================================
+   KINETIC TICKER MARQUEE
+   ========================================================= */
+.marquee {
+  background: var(--lime);
+  color: var(--ink);
+  padding: 15px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  animation: mqRun 30s linear infinite;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-sep {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+@keyframes mqRun {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* =========================================================
+   MANIFESTO & DUAL-TRACK SPLIT
+   ========================================================= */
+.editorial-section {
+  position: relative;
+  padding: clamp(72px, 10vw, 130px) 0;
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.manifesto-box {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.section-eyebrow .num {
+  background: var(--lime);
+  color: var(--ink);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-weight: 800;
+}
+.manifesto-quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.manifesto-quote em {
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 5px;
+  text-underline-offset: 6px;
+}
+
+.dual-split {
+  margin-top: clamp(54px, 7vw, 88px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.split-panel {
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 330px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s var(--ease-expo);
+}
+.split-panel:hover { transform: translateY(-4px); }
+.split-panel.light-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-light);
+  color: var(--ink);
+}
+.split-panel.dark-card {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  border: 1px solid var(--line-dark);
+}
+.split-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+.split-panel.dark-card .split-tag { color: var(--lime); }
+.split-title {
+  margin: 14px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.8vw, 4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+.split-title em { font-style: italic; font-weight: 700; }
+.split-desc {
+  margin: 0 0 28px;
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.split-panel.dark-card .split-desc { color: var(--dark-muted); }
+
+/* =========================================================
+   KOMPETENSI INTI
+   ========================================================= */
+.section-head {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+.section-title em { font-style: italic; }
+.section-lead {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 440px;
+  justify-self: end;
+}
+
+.comp-list {
+  border-top: 1px solid var(--line-light);
+}
+.comp-row {
+  display: grid;
+  grid-template-columns: 80px 1.1fr 1.6fr;
+  gap: 24px;
+  padding: clamp(24px, 3.2vw, 36px) 16px;
+  border-bottom: 1px solid var(--line-light);
+  align-items: start;
+  transition: background 0.3s var(--ease-expo);
+  border-radius: 12px;
+}
+.comp-row:hover {
+  background: rgba(210, 255, 0, 0.16);
+}
+.comp-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1;
+}
+.comp-row:hover .comp-num { color: var(--ink); }
+.comp-title h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.comp-basis {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.comp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 99px;
+  border: 1px solid var(--line-light);
+  background: #FFFFFF;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.chip:hover {
+  background: var(--lime);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   PROYEK HALL OF FAME (DARK ZONE)
+   ========================================================= */
+.dark-zone {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  padding: clamp(80px, 11vw, 140px) 0;
+  position: relative;
+}
+.dark-zone .section-eyebrow { color: var(--dark-muted); }
+.dark-zone .section-lead { color: var(--dark-muted); }
+.dark-zone .section-title em { color: var(--lime); }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line-dark);
+}
+.filter-btn {
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-dark);
+  background: var(--dark-surface);
+  color: var(--dark-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 0.25s var(--ease-expo);
+}
+.filter-btn:hover {
+  border-color: var(--lime);
+  color: var(--dark-ink);
+}
+.filter-btn.active {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+.hof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.hof-card {
+  background: var(--dark-surface);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 370px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-expo), border-color 0.3s, background 0.3s;
+}
+.hof-card:hover {
+  border-color: var(--lime);
+  background: var(--dark-surface-2);
+  transform: translateY(-6px);
+}
+.hof-card.hidden { display: none; }
+
+.hof-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hof-tag { color: var(--lime); }
+.hof-idx { color: var(--dark-muted); font-variant-numeric: tabular-nums; }
+
+.hof-art {
+  height: 126px;
+  margin: 18px 0;
+  border-radius: 12px;
+  background: rgba(10, 12, 9, 0.55);
+  border: 1px solid rgba(242, 244, 236, 0.06);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.hof-art svg {
+  width: 82px;
+  height: 82px;
+  transition: transform 0.55s var(--ease-expo);
+}
+.hof-card:hover .hof-art svg {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.hof-body h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--dark-ink);
+}
+.hof-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--dark-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hof-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.hof-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hof-chips span {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(242, 244, 236, 0.07);
+  color: var(--dark-ink);
+}
+.hof-more {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(210, 255, 0, 0.12);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 15px;
+  transition: background 0.25s, color 0.25s, transform 0.3s var(--ease-expo);
+}
+.hof-card:hover .hof-more {
+  background: var(--lime);
+  color: var(--ink);
+  transform: translate(2px, -2px);
+}
+
+/* =========================================================
+   CERTIFICATIONS
+   ========================================================= */
+.cert-section {
+  background: #10120E;
+  color: var(--dark-ink);
+  padding: clamp(72px, 10vw, 124px) 0;
+  border-top: 1px solid var(--line-dark);
+}
+.cert-section .section-eyebrow { color: var(--dark-muted); }
+.cert-section .section-lead { color: var(--dark-muted); }
+.cert-section .section-title em { color: var(--lime); }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.cert-card {
+  background: var(--dark-surface);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.3s;
+}
+.cert-card:hover { border-color: rgba(210, 255, 0, 0.55); }
+.cert-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.cert-provider {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.cert-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(210, 255, 0, 0.12);
+  color: var(--lime);
+  white-space: nowrap;
+}
+.cert-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cert-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(242, 244, 236, 0.06);
+  border: 1px solid rgba(242, 244, 236, 0.09);
+  color: var(--dark-ink);
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.cert-link:hover {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+  transform: translateY(-1px);
+}
+.cert-link::after {
+  content: "↗";
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* =========================================================
+   EDUCATION
+   ========================================================= */
+.edu-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 36px;
+  align-items: start;
+}
+.edu-badge {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+.edu-left h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.edu-meta {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+.edu-gpa {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  border: 1px solid var(--line-light);
+}
+.edu-gpa strong {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.edu-gpa span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.edu-right h4 {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+/* =========================================================
+   FOOTER ("CARD WITHIN A LIME FRAME")
+   ========================================================= */
+.footer-shell {
+  background: var(--lime);
+  padding: clamp(16px, 2.5vw, 32px);
+}
+.footer-panel {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  border-radius: var(--radius-lg);
+  padding: clamp(40px, 6vw, 76px) clamp(24px, 5vw, 60px) 32px;
+  position: relative;
+  overflow: hidden;
+}
+.footer-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid var(--line-dark);
+}
+.footer-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7.5vw, 6.4rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.footer-headline em {
+  font-style: italic;
+  color: var(--lime);
+}
+.footer-cta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 360px;
+}
+.footer-cta-stack p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--dark-muted);
+  line-height: 1.55;
+}
+.footer-cta-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-zones {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 32px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+.footer-col h5 {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.footer-col a, .footer-col li {
+  font-size: 14px;
+  color: var(--dark-muted);
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--lime); }
+
+.footer-strip {
+  padding: 24px 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--dark-muted);
+}
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 244, 236, 0.45);
+}
+
+/* =========================================================
+   MODAL & TOAST
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(10, 12, 9, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal-box {
+  width: min(640px, 100%);
+  background: var(--dark-surface);
+  color: var(--dark-ink);
+  border: 1px solid var(--lime);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 38px);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.38s var(--ease-expo);
+  position: relative;
+}
+.modal-backdrop.open .modal-box {
+  transform: translateY(0) scale(1);
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(242, 244, 236, 0.08);
+  color: var(--dark-ink);
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+.modal-close:hover { background: var(--lime); color: var(--ink); }
+.modal-box h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+.modal-box p {
+  margin: 0 0 22px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--dark-muted);
+}
+
+.hud-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 950;
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  border: 1px solid var(--lime);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateY(120%);
+  opacity: 0;
+  transition: transform 0.45s var(--ease-expo), opacity 0.35s;
+}
+.hud-toast.show { transform: translateY(0); opacity: 1; }
+.hud-toast b { color: var(--lime); }
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================================================
+   ATS PRINT-READY CV SHEET (Aktif saat Unduh CV / Print PDF)
+   ========================================================= */
+.cv-print-sheet { display: none; }
+
+@media print {
+  @page { size: A4; margin: 10mm 13mm; }
+  body { background: #fff !important; color: #111 !important; font: 9.2pt/1.38 "Helvetica Neue", Arial, sans-serif !important; }
+  body > *:not(#cvPrintSheet) { display: none !important; }
+  #cvPrintSheet { display: block !important; }
+  #cvPrintSheet a { color: #111 !important; text-decoration: underline !important; }
+  .cv-head { border-bottom: 1.8px solid #111; padding-bottom: 7px; margin-bottom: 9px; }
+  .cv-head h1 { margin: 0 0 2px; font-size: 18pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .cv-head .cv-sub { font-size: 9.8pt; font-weight: 700; color: #333; margin: 0 0 4px; }
+  .cv-head .cv-contact { font-size: 8.5pt; color: #555; }
+  .cv-sec { margin-bottom: 8.5px; }
+  .cv-sec h2 { font-size: 9.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin: 0 0 5px; }
+  .cv-sec p { margin: 0 0 3.5px; font-size: 9.1pt; }
+  .cv-sec ul { margin: 2px 0 0; padding-left: 14px; }
+  .cv-sec li { margin: 0 0 2.5px; font-size: 9.1pt; }
+  .cv-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 4px; }
+  .cv-row-title { font-weight: 700; font-size: 9.2pt; }
+  .cv-row-meta { font-size: 8.4pt; color: #555; font-style: italic; white-space: nowrap; }
+  .cv-proj { margin-bottom: 5px; }
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { max-width: 390px; aspect-ratio: 4 / 5; }
+  .section-head { grid-template-columns: 1fr; }
+  .section-lead { justify-self: start; }
+  .hof-grid { grid-template-columns: repeat(2, 1fr); }
+  .edu-card { grid-template-columns: 1fr; }
+  .drawer-body { grid-template-columns: 1fr; }
+  .drawer-info { border-left: 0; border-top: 1px solid var(--line-dark); padding-left: 0; padding-top: 24px; }
+}
+
+@media (max-width: 780px) {
+  .nav-links-desktop { display: none; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .stat-cell:nth-child(2) { border-right: 0; }
+  .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--line-light); }
+  .dual-split { grid-template-columns: 1fr; }
+  .comp-row { grid-template-columns: 1fr; gap: 12px; }
+  .hof-grid { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+  .footer-zones { grid-template-columns: 1fr; }
+  .hero-sig { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .preloader { display: none; }
+  .cursor-dot, .cursor-ring { display: none !important; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- Scroll Progress Bar -->
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<!-- Preloader Curtain ("LOAD RAFAEL") -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-mark">LOAD <em>RAFAEL</em></div>
+  <div class="preloader-track"><div class="preloader-fill" id="preloaderFill"></div></div>
+  <div class="preloader-sub">SI UDINUS // SEMARANG · 2026</div>
+</div>
+
+<!-- Floating Navigation -->
+<nav class="nav" id="mainNav" aria-label="Navigasi utama">
+  <a href="#top" class="nav-brand">
+    <span class="monogram">RN</span>
+    <span class="brand-text">
+      <strong>RAFAEL.</strong>
+      <span>SI UDINUS</span>
+    </span>
+  </a>
+
+  <div class="nav-links-desktop">
+    <a href="#kompetensi" class="roll-trigger"><span class="roll">Kompetensi</span></a>
+    <a href="#proyek" class="roll-trigger"><span class="roll">Proyek</span></a>
+    <a href="#sertifikasi" class="roll-trigger"><span class="roll">Sertifikasi</span></a>
+    <a href="#pendidikan" class="roll-trigger"><span class="roll">Akademis</span></a>
+  </div>
+
+  <div class="nav-actions">
+    <!-- Tip: jika sudah punya file PDF sendiri, ganti button ini menjadi <a href="CV_Rafael.pdf" download ...> -->
+    <button type="button" class="btn-lime roll-trigger" data-download-cv>
+      <span class="roll">Unduh CV</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3v7m0 0l-3-3m3 3l3-3M3 13h10"/></svg>
+    </button>
+    <button type="button" class="menu-btn" id="openMenuBtn" aria-label="Buka menu">
+      <span>Menu</span>
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Fullscreen Interactive Menu Drawer -->
+<aside class="drawer" id="menuDrawer" aria-hidden="true">
+  <div class="drawer-top">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="monogram" style="background:var(--lime);color:var(--ink)">RN</span>
+      <span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--dark-muted)">Muhammad Rafael Rasya Nasichun</span>
+    </div>
+    <button type="button" class="drawer-close" id="closeMenuBtn">Tutup ✕</button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="drawer-nav">
+      <a href="#top" class="drawer-link"><span class="idx">00</span>Beranda</a>
+      <a href="#kompetensi" class="drawer-link"><span class="idx">01</span>Kompetensi</a>
+      <a href="#proyek" class="drawer-link"><span class="idx">02</span>Proyek</a>
+      <a href="#sertifikasi" class="drawer-link"><span class="idx">03</span>Sertifikasi</a>
+      <a href="#pendidikan" class="drawer-link"><span class="idx">04</span>Akademis</a>
+      <a href="#kontak" class="drawer-link"><span class="idx">05</span>Kontak</a>
+    </div>
+    <div class="drawer-info">
+      <div>
+        <h4>Status Saat Ini</h4>
+        <p style="color:var(--dark-ink)">Terbuka untuk magang sebagai Analis Sistem &amp; Perencanaan Strategis TI.</p>
+      </div>
+      <div>
+        <h4>Kontak Langsung</h4>
+        <a href="mailto:rafaelrasya123@gmail.com">rafaelrasya123@gmail.com</a>
+        <a href="mailto:112202407153@mhs.dinus.ac.id">112202407153@mhs.dinus.ac.id</a>
+        <a href="tel:081393827338">081393827338</a>
+      </div>
+      <div>
+        <h4>Kanal &amp; Dokumen</h4>
+        <a href="https://github.com/ellcodegh" target="_blank" rel="noopener">github.com/ellcodegh ↗</a>
+        <p style="margin-bottom:12px">Kendal / Semarang, Jawa Tengah</p>
+        <button type="button" class="btn-lime" data-download-cv>Unduh CV (PDF) ↓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-bottom">
+    <span>S1 Sistem Informasi · UDINUS Semarang</span>
+    <span>Tekan F1 untuk Telemetry HUD</span>
+  </div>
+</aside>
+
+<!-- =========================================================
+     HERO SECTION — ASYMMETRIC EDITORIAL SPLIT + PORTRAIT
+     ========================================================= -->
+<header class="hero" id="top">
+  <div class="contour-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <path d="M-120 720 C 240 540, 420 820, 760 520 C 1080 240, 1220 420, 1580 120" stroke="#111111" stroke-opacity="0.09" stroke-width="1.2"/>
+      <path d="M-80 790 C 280 610, 460 880, 820 570 C 1140 290, 1280 480, 1620 190" stroke="#111111" stroke-opacity="0.07" stroke-width="1"/>
+      <path d="M120 -60 C 320 240, 120 420, 560 460 C 980 500, 1180 120, 1520 380" stroke="#111111" stroke-opacity="0.06" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <div class="telemetry-strip">
+      <span class="live-tag"><span class="dot"></span>Terbuka untuk magang · Analis Sistem &amp; Perencanaan Strategis TI</span>
+      <span>UDINUS SEMARANG // SEMESTER 5</span>
+    </div>
+
+    <div class="hero-grid">
+      <!-- Left 1/3: Rafael Editorial Portrait Card -->
+      <div class="hero-visual" id="heroCard">
+        <img class="hero-photo" src="data:image/jpeg;base64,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" alt="Potret Muhammad Rafael Rasya Nasichun">
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-visual-top">
+          <span class="pill-dark">RN // SEM 05</span>
+          <span class="yr">2026</span>
+        </div>
+
+        <div class="hero-visual-foot">
+          <div>
+            <div class="id-name">Rafael Rasya</div>
+            <div class="id-sub">S1 Sistem Informasi</div>
+          </div>
+          <div class="coord">
+            6.9828° S<br>110.4091° E
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 2/3: Editorial Display Typography -->
+      <div class="hero-copy">
+        <span class="hero-kicker">Portofolio Resmi · 2024 — Sekarang</span>
+        <h1 class="hero-title">
+          <span class="line">Muhammad</span>
+          <span class="line">Rafael Rasya</span>
+          <span class="line"><span class="italic-lime">Nasichun</span></span>
+        </h1>
+        <p class="hero-lead">
+          <strong>Rafael</strong> — mahasiswa S1 Sistem Informasi UDINUS Semarang. Menerjemahkan strategi bisnis menjadi sistem informasi yang terencana dan terukur.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#proyek" class="btn-lime roll-trigger">
+            <span class="roll">Lihat Proyek</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12L12 4M12 4H6M12 4V10"/></svg>
+          </a>
+          <button type="button" class="btn-dark roll-trigger" data-download-cv>
+            <span class="roll">Unduh CV</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3v7m0 0l-3-3m3 3l3-3M3 13h10"/></svg>
+          </button>
+          <a href="#kontak" class="btn-outline roll-trigger">
+            <span class="roll">Kontak</span>
+          </a>
+
+          <!-- Signature Neon Lime Mark -->
+          <div class="hero-sig" aria-hidden="true" title="Rafael Signature">
+            <svg viewBox="0 0 160 54" fill="none">
+              <path d="M10 42 C 24 14, 42 8, 36 28 C 32 40, 48 16, 62 22 C 74 27, 68 42, 82 34 C 98 24, 114 10, 128 24 C 136 32, 144 26, 154 18" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M18 46 C 58 40, 102 38, 148 44" stroke="#D2FF00" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telemetry Numbers Strip -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-cell">
+        <span class="stat-num" data-n="3.62" data-d="2">0</span>
+        <span class="stat-label">IPK Kumulatif</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num" data-n="5">0</span>
+        <span class="stat-label">Semester Aktif</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num" data-n="28">0</span>
+        <span class="stat-label">Sertifikat Coursera</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num" id="projCount" data-n="9">0</span>
+        <span class="stat-label">Proyek Terkurasi</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- High-Voltage Lime Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Perencanaan Strategis SI</span><span class="marquee-sep"></span>
+    <span>Analisis Sistem</span><span class="marquee-sep"></span>
+    <span>ITIL v3</span><span class="marquee-sep"></span>
+    <span>DFD</span><span class="marquee-sep"></span>
+    <span>Balanced Scorecard</span><span class="marquee-sep"></span>
+    <span>Audit SI</span><span class="marquee-sep"></span>
+    <span>Tata Kelola TI</span><span class="marquee-sep"></span>
+    <span>Data Mining</span><span class="marquee-sep"></span>
+    <span>PHP MVC</span><span class="marquee-sep"></span>
+    <span>Figma</span><span class="marquee-sep"></span>
+    <span>Perencanaan Strategis SI</span><span class="marquee-sep"></span>
+    <span>Analisis Sistem</span><span class="marquee-sep"></span>
+    <span>ITIL v3</span><span class="marquee-sep"></span>
+    <span>DFD</span><span class="marquee-sep"></span>
+    <span>Balanced Scorecard</span><span class="marquee-sep"></span>
+    <span>Audit SI</span><span class="marquee-sep"></span>
+    <span>Tata Kelola TI</span><span class="marquee-sep"></span>
+    <span>Data Mining</span><span class="marquee-sep"></span>
+    <span>PHP MVC</span><span class="marquee-sep"></span>
+    <span>Figma</span><span class="marquee-sep"></span>
+  </div>
+</div>
+
+<!-- =========================================================
+     MANIFESTO & DUAL-TRACK SPLIT
+     ========================================================= -->
+<section class="editorial-section">
+  <div class="wrap">
+    <div class="manifesto-box reveal">
+      <div class="section-eyebrow"><span class="num">MSG</span>Fokus &amp; Pendekatan</div>
+      <p class="manifesto-quote">
+        Menyelaraskan <em>strategi bisnis</em>, tata kelola TI, dan arsitektur aplikasi menjadi sistem yang terencana dan terukur.
+      </p>
+    </div>
+
+    <div class="dual-split">
+      <article class="split-panel light-card reveal">
+        <div>
+          <span class="split-tag">Track 01 · Analisis &amp; Tata Kelola</span>
+          <h3 class="split-title">ON<br><em>STRATEGY</em></h3>
+          <p class="split-desc">Perencanaan strategis SI (Anita Cassidy, BSC, SWOT/PESTEL), pemodelan proses bisnis (DFD, Flowchart), serta manajemen layanan TI berbasis ITIL v3.</p>
+        </div>
+        <div>
+          <a href="#proyek" data-jump-filter="a" class="btn-dark roll-trigger"><span class="roll">Eksplor Strategi</span></a>
+        </div>
+      </article>
+
+      <article class="split-panel dark-card reveal">
+        <div>
+          <span class="split-tag">Track 02 · Implementasi &amp; Produk</span>
+          <h3 class="split-title">IN<br><em style="color:var(--lime)">BUILD</em></h3>
+          <p class="split-desc">Pengembangan aplikasi web PHP Native MVC, PDO, RBAC, integrasi API, JavaScript murni, hingga perancangan antarmuka dan prototipe interaktif di Figma.</p>
+        </div>
+        <div>
+          <a href="#proyek" data-jump-filter="d" class="btn-lime roll-trigger"><span class="roll">Eksplor Produk</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     01 · KOMPETENSI INTI
+     ========================================================= -->
+<section class="editorial-section" id="kompetensi" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">01</span>Kapabilitas</div>
+        <h2 class="section-title">Kompetensi <em>Inti</em></h2>
+      </div>
+      <p class="section-lead">Empat bidang yang saya kerjakan lewat proyek kuliah dan proyek mandiri.</p>
+    </div>
+
+    <div class="comp-list">
+      <div class="comp-row reveal">
+        <div class="comp-num">01</div>
+        <div class="comp-title">
+          <h3>Analisis &amp; Perencanaan Strategis TI</h3>
+          <div class="comp-basis">Dasar teoretis: Perencanaan Strategis SI, Transformasi Digital</div>
+        </div>
+        <div class="comp-chips">
+          <span class="chip">SWOT</span>
+          <span class="chip">PESTEL</span>
+          <span class="chip">Porter’s Five Forces</span>
+          <span class="chip">Value Chain</span>
+          <span class="chip">Balanced Scorecard</span>
+          <span class="chip">McFarlan Grid</span>
+          <span class="chip">BMC</span>
+        </div>
+      </div>
+
+      <div class="comp-row reveal">
+        <div class="comp-num">02</div>
+        <div class="comp-title">
+          <h3>Pemodelan Proses &amp; Sistem</h3>
+          <div class="comp-basis">Analisis terstruktur, alur dokumen, dan pengendalian internal</div>
+        </div>
+        <div class="comp-chips">
+          <span class="chip">Document flowchart</span>
+          <span class="chip">DFD level 0/1</span>
+          <span class="chip">IPO chart</span>
+          <span class="chip">Decision table</span>
+          <span class="chip">Pengendalian internal</span>
+        </div>
+      </div>
+
+      <div class="comp-row reveal">
+        <div class="comp-num">03</div>
+        <div class="comp-title">
+          <h3>Manajemen Layanan TI</h3>
+          <div class="comp-basis">Dasar teoretis: IT Service Management</div>
+        </div>
+        <div class="comp-chips">
+          <span class="chip">ITIL v3</span>
+          <span class="chip">Incident &amp; Problem</span>
+          <span class="chip">Eskalasi L1–L3</span>
+          <span class="chip">SLA</span>
+          <span class="chip">CSI Register</span>
+          <span class="chip">PDCA</span>
+        </div>
+      </div>
+
+      <div class="comp-row reveal">
+        <div class="comp-num">04</div>
+        <div class="comp-title">
+          <h3>Pengembangan Web &amp; UI/UX</h3>
+          <div class="comp-basis">Implementasi full-stack web, keamanan dasar, dan prototyping</div>
+        </div>
+        <div class="comp-chips">
+          <span class="chip">PHP Native MVC</span>
+          <span class="chip">PDO</span>
+          <span class="chip">Bootstrap 5</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">bcrypt &amp; RBAC</span>
+          <span class="chip">cURL API</span>
+          <span class="chip">Prototyping</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">Git &amp; GitHub</span>
+          <span class="chip">VS Code</span>
+          <span class="chip">Figma</span>
+          <span class="chip">Draw.io</span>
+          <span class="chip">Excel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     02 · PROYEK HALL OF FAME (DARK MODE)
+     ========================================================= -->
+<section class="dark-zone" id="proyek" data-nav-dark="true">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">02</span>Portofolio Proyek</div>
+        <h2 class="section-title">Proyek <em>Hall of Fame</em></h2>
+      </div>
+      <p class="section-lead">Pilih bidang untuk menyaring studi kasus, lalu klik kartu untuk melihat detail lengkap proyek.</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter proyek">
+      <button type="button" class="filter-btn active" data-k="all">Semua (09)</button>
+      <button type="button" class="filter-btn" data-k="a">Analisis &amp; Strategi (03)</button>
+      <button type="button" class="filter-btn" data-k="l">Layanan TI (02)</button>
+      <button type="button" class="filter-btn" data-k="d">Pengembangan &amp; Desain (04)</button>
+    </div>
+
+    <div class="hof-grid" id="projectGrid">
+      <article class="hof-card reveal" data-k="a" data-idx="01" data-tag="Perencanaan Strategis" data-title="PSSI PT Sumber Alfaria Trijaya Tbk (Alfamart)" data-desc="Dokumen perencanaan strategis SI berbasis kerangka 4 fase Anita Cassidy, mencakup analisis lingkungan bisnis, evaluasi portofolio aplikasi, dan rekomendasi strategic alignment bisnis–TI." data-chips="Cassidy 4-Phase,SWOT,Value Chain,BSC">
+        <div>
+          <div class="hof-card-top"><span class="hof-tag">Perencanaan Strategis</span><span class="hof-idx">01</span></div>
+          <div class="hof-art" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <rect x="12" y="12" width="24" height="24" rx="5" stroke="#D2FF00" stroke-width="2"/>
+              <rect x="44" y="12" width="24" height="24" rx="5" stroke="#F2F4EC" stroke-opacity="0.35" stroke-width="2"/>
+              <rect x="12" y="44" width="24" height="24" rx="5" stroke="#F2F4EC" stroke-opacity="0.35" stroke-width="2"/>
+              <rect x="44" y="44" width="24" height="24" rx="5" fill="#D2FF00"/>
+            </svg>
+          </div>
+          <div class="hof-body">
+            <h3>PSSI PT Sumber Alfaria Trijaya Tbk (Alfamart)</h3>
+            <p>Dokumen perencanaan strategis SI berbasis kerangka 4 fase Anita Cassidy, mencakup analisis lingkungan bisnis, evaluasi portofolio aplikasi, dan rekomendasi strategic alignment bisnis–TI.</p>
+          </div>
+        </div>
+        <div class="hof-foot">
+          <div class="hof-chips"><span>Cassidy 4-Phase</span><span>SWOT</span><span>Value Chain</span><span>BSC</span></div>
+          <span class="hof-more" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="hof-card reveal" data-k="a" data-idx="02" data-tag="Transformasi Digital" data-title="SiTani — Sistem Digital Pertanian Desa Sidosari" data-desc="Analisis lingkungan, prioritas fitur, roadmap tiga horizon, dan rencana perubahan organisasi." data-chips="PESTEL,RICE,MoSCoW,Kotter 8 langkah">
+        <div>
+          <div class="hof-card-top"><span class="hof-tag">Transformasi Digital</span><span class="hof-idx">02</span></div>
+          <div class="hof-art" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <path d="M14 60 L30 44 L46 50 L66 20" stroke="#D2FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="30" cy="44" r="4" fill="#F2F4EC"/>
+              <circle cx="46" cy="50" r="4" fill="#F2F4EC"/>
+              <circle cx="66" cy="20" r="5" fill="#D2FF00"/>
+              <line x1="12" y1="66" x2="68" y2="66" stroke="#F2F4EC" stroke-opacity="0.25" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="hof-body">
+            <h3>SiTani — Sistem Digital Pertanian Desa Sidosari</h3>
+            <p>Analisis lingkungan, prioritas fitur, roadmap tiga horizon, dan rencana perubahan organisasi.</p>
+          </div>
+        </div>
+        <div class="hof-foot">
+          <div class="hof-chips"><span>PESTEL</span><span>RICE</span><span>MoSCoW</span><span>Kotter 8</span></div>
+          <span class="hof-more" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="hof-card reveal" data-k="a" data-idx="03" data-tag="Analisis Proses" data-title="Siklus Pembelian Bahan Baku UMKM Rasa Nusantara" data-desc="Pemodelan alur dokumen, DFD, three-way match, analisis risiko pengendalian internal, dan usulan perbaikan proses." data-chips="Flowchart,DFD,IPO,Decision table">
+        <div>
+          <div class="hof-card-top"><span class="hof-tag">Analisis Proses</span><span class="hof-idx">03</span></div>
+          <div class="hof-art" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle cx="22" cy="40" r="10" stroke="#F2F4EC" stroke-opacity="0.5" stroke-width="2"/>
+              <rect x="46" y="16" width="20" height="16" rx="4" stroke="#D2FF00" stroke-width="2"/>
+              <rect x="46" y="48" width="20" height="16" rx="4" fill="#D2FF00"/>
+              <path d="M32 40 H40 V24 H46 M40 40 V56 H46" stroke="#F2F4EC" stroke-opacity="0.5" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div class="hof-body">
+            <h3>Siklus Pembelian Bahan Baku UMKM Rasa Nusantara</h3>
+            <p>Pemodelan alur dokumen, DFD, three-way match, analisis risiko pengendalian internal, dan usulan perbaikan proses.</p>
+          </div>
+        </div>
+        <div class="hof-foot">
+          <div class="hof-chips"><span>Flowchart</span><span>DFD</span><span>IPO</span><span>Decision table</span></div>
+          <span class="hof-more" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="hof-card reveal" data-k="l" data-idx="04" data-tag="ITSM" data-title="ITIL v3 pada Kulino, E-Learning UDINUS" data-desc="Tabel incident dan problem, flowchart eskalasi bertingkat, CSI Register, dan laporan siklus PDCA." data-chips="ITIL v3,L1–L3,CSI,PDCA">
+        <div>
+          <div class="hof-card-top"><span class="hof-tag">ITSM</span><span class="hof-idx">04</span></div>
+          <div class="hof-art" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="24" stroke="#F2F4EC" stroke-opacity="0.25" stroke-width="2"/>
+              <path d="M40 16 A24 24 0 0 1 64 40" stroke="#D2FF00" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M40 64 A24 24 0 0 1 16 40" stroke="#D2FF00" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="40" cy="40" r="7" fill="#D2FF00"/>
+            </svg>
+          </div>
+          <div class="hof-body">
+            <h3>ITIL v3 pada Kulino, E-Learning UDINUS</h3>
+            <p>Tabel incident dan problem, flowchart eskalasi bertingkat, CSI Register, dan laporan siklus PDCA.</p>
+          </div>
+        </div>
+        <div class="hof-foot">
+          <div class="hof-chips"><span>ITIL v3</span><span>L1–L3</span><span>CSI</span><span>PDCA</span></div>
+          <span class="hof-more" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="hof-card reveal" data-k="l" data-idx="05" data-tag="ITSM" data-title="Studi Kasus Gangguan Harbolnas E-Commerce" data-desc="Analisis lintas Service Design, Transition, dan Operation dengan kerangka SLA dan pemetaan CSI 7-Step." data-chips="SLA,CSI 7-Step">
+        <div>
+          <div class="hof-card-top"><span class="hof-tag">ITSM</span><span class="hof-idx">05</span></div>
+          <div class="hof-art" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <path d="M12 44 H24 L31 24 L40 58 L48 34 L54 44 H68" stroke="#D2FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="12" y="14" width="56" height="52" rx="8" stroke="#F2F4EC" stroke-opacity="0.2" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="hof-body">
+            <h3>Studi Kasus Gangguan Harbolnas E-Commerce</h3>
+            <p>Analisis lintas Service Design, Transition, dan Operation dengan kerangka SLA dan pemetaan CSI 7-Step.</p>
+          </div>
+        </div>
+        <div class="hof-foot">
+          <div class="hof-chips"><span>SLA</span><span>CSI 7-Step</span></div>
+          <span class="hof-more" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="hof-card reveal" data-k="d" data-idx="06" data-tag="Sedang berjalan" data-title="SaveBite — Marketplace Anti Food Waste" data-desc="Aplikasi yang menghubungkan toko bakery dengan konsumen. Roti sisa yang masih layak dijual sebagai Mystery Box berdiskon menjelang tutup, dipesan dan dibayar online, lalu diambil di toko sesuai jadwal." data-chips="Marketplace,Mystery Box,Food waste">
+        <div>
+          <div class="hof-card-top"><span class="hof-tag">Sedang berjalan</span><span class="hof-idx">06</span></div>
+          <div class="hof-art" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <path d="M40 16 L64 28 V52 L40 64 L16 52 V28 Z" stroke="#D2FF00" stroke-width="2.2"/>
+              <path d="M16 28 L40 40 L64 28 M40 40 V64" stroke="#F2F4EC" stroke-opacity="0.4" stroke-width="1.8"/>
+              <circle cx="40" cy="28" r="4" fill="#D2FF00"/>
+            </svg>
+          </div>
+          <div class="hof-body">
+            <h3>SaveBite — Marketplace Anti Food Waste</h3>
+            <p>Aplikasi yang menghubungkan toko bakery dengan konsumen. Roti sisa yang masih layak dijual sebagai Mystery Box berdiskon menjelang tutup, dipesan dan dibayar online, lalu diambil di toko sesuai jadwal.</p>
+          </div>
+        </div>
+        <div class="hof-foot">
+          <div class="hof-chips"><span>Marketplace</span><span>Mystery Box</span><span>Food waste</span></div>
+          <span class="hof-more" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="hof-card reveal" data-k="d" data-idx="07" data-tag="Web" data-title="VyanTravel — Aplikasi E-Travel" data-desc="Aplikasi web e-travel dengan PHP Native, arsitektur MVC dan PDO. Mengimplementasikan autentikasi bcrypt, role-based access control, pembuatan e-ticket PDF, serta integrasi API OpenWeatherMap." data-chips="PHP,PDO,Bootstrap 5,cURL">
+        <div>
+          <div class="hof-card-top"><span class="hof-tag">Web</span><span class="hof-idx">07</span></div>
+          <div class="hof-art" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="24" stroke="#F2F4EC" stroke-opacity="0.3" stroke-width="1.8"/>
+              <path d="M22 48 L56 26 L44 56 L38 44 Z" fill="#D2FF00"/>
+            </svg>
+          </div>
+          <div class="hof-body">
+            <h3>VyanTravel — Aplikasi E-Travel</h3>
+            <p>Aplikasi web e-travel dengan PHP Native, arsitektur MVC dan PDO. Mengimplementasikan autentikasi bcrypt, role-based access control, pembuatan e-ticket PDF, serta integrasi API OpenWeatherMap.</p>
+          </div>
+        </div>
+        <div class="hof-foot">
+          <div class="hof-chips"><span>PHP</span><span>PDO</span><span>Bootstrap 5</span><span>cURL</span></div>
+          <span class="hof-more" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="hof-card reveal" data-k="d" data-idx="08" data-tag="UI/UX" data-title="MuncakYuk — Prototipe Aplikasi Hiking" data-desc="Palet warna Forest Canopy, mockup multi-layar, dan prototipe HTML interaktif." data-chips="Mockup,Prototype">
+        <div>
+          <div class="hof-card-top"><span class="hof-tag">UI/UX</span><span class="hof-idx">08</span></div>
+          <div class="hof-art" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <path d="M12 58 L34 24 L48 44 L56 34 L68 58 Z" stroke="#D2FF00" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="58" cy="22" r="5" fill="#D2FF00"/>
+            </svg>
+          </div>
+          <div class="hof-body">
+            <h3>MuncakYuk — Prototipe Aplikasi Hiking</h3>
+            <p>Palet warna Forest Canopy, mockup multi-layar, dan prototipe HTML interaktif.</p>
+          </div>
+        </div>
+        <div class="hof-foot">
+          <div class="hof-chips"><span>Mockup</span><span>Prototype</span></div>
+          <span class="hof-more" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="hof-card reveal" data-k="d" data-idx="09" data-tag="Web" data-title="Aplikasi Manajemen Inventaris" data-desc="Aplikasi satu file dengan pola MVC menggunakan JavaScript murni." data-chips="JavaScript,MVC">
+        <div>
+          <div class="hof-card-top"><span class="hof-tag">Web</span><span class="hof-idx">09</span></div>
+          <div class="hof-art" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <rect x="14" y="18" width="52" height="12" rx="4" fill="#D2FF00"/>
+              <rect x="14" y="36" width="52" height="12" rx="4" stroke="#F2F4EC" stroke-opacity="0.4" stroke-width="1.8"/>
+              <rect x="14" y="54" width="34" height="10" rx="4" stroke="#F2F4EC" stroke-opacity="0.25" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div class="hof-body">
+            <h3>Aplikasi Manajemen Inventaris</h3>
+            <p>Aplikasi satu file dengan pola MVC menggunakan JavaScript murni.</p>
+          </div>
+        </div>
+        <div class="hof-foot">
+          <div class="hof-chips"><span>JavaScript</span><span>MVC</span></div>
+          <span class="hof-more" aria-hidden="true">↗</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     03 · 28 SERTIFIKASI COURSERA
+     ========================================================= -->
+<section class="cert-section" id="sertifikasi" data-nav-dark="true">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">03</span>Kredensial Terverifikasi</div>
+        <h2 class="section-title">28 <em>Sertifikasi</em></h2>
+      </div>
+      <p class="section-lead">28 sertifikat Coursera dalam audit &amp; tata kelola SI, keamanan informasi, arsitektur data, dan data mining. Setiap tombol membuka tautan verifikasinya.</p>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-head">
+          <span class="cert-provider">Packt</span>
+          <span class="cert-count">6 Sertifikat</span>
+        </div>
+        <h3>CISA — Certified Information Systems Auditor (kursus persiapan)</h3>
+        <div class="cert-links">
+          <a class="cert-link" href="https://coursera.org/share/4868eb7c46d776e3a7b9f014f5424afc" target="_blank" rel="noopener">Sertifikat spesialisasi</a>
+          <a class="cert-link" href="https://coursera.org/share/f30590a82432e2d39209f9950e67577e" target="_blank" rel="noopener">IS Auditing and Governance</a>
+          <a class="cert-link" href="https://coursera.org/share/679570d3bd475be2404605255161c545" target="_blank" rel="noopener">Governance and Management of IT</a>
+          <a class="cert-link" href="https://coursera.org/share/449e1210a841b71c813d70251058674d" target="_blank" rel="noopener">Systems Acquisition, Development and Implementation</a>
+          <a class="cert-link" href="https://coursera.org/share/7b6e633e442b031a55a3099638e15437" target="_blank" rel="noopener">IS Operations and Business Resiliency</a>
+          <a class="cert-link" href="https://coursera.org/share/e4d0f0db31071dd66c81f83714d18570" target="_blank" rel="noopener">Protection of Information Assets</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-head">
+          <span class="cert-provider">Infosec</span>
+          <span class="cert-count">9 Sertifikat</span>
+        </div>
+        <h3>CISSP Specialization (kursus persiapan)</h3>
+        <div class="cert-links">
+          <a class="cert-link" href="https://coursera.org/share/70bbcc51b0914b9642d3d872bd435623" target="_blank" rel="noopener">Sertifikat spesialisasi</a>
+          <a class="cert-link" href="https://coursera.org/share/f0153df2d091cd06127bbd8f351a40b1" target="_blank" rel="noopener">Domain 1</a>
+          <a class="cert-link" href="https://coursera.org/share/008dad65b37418cd4a904cdc554e0164" target="_blank" rel="noopener">Domain 2</a>
+          <a class="cert-link" href="https://coursera.org/share/2ae86c58a354af5347f429d81e096823" target="_blank" rel="noopener">Domain 3</a>
+          <a class="cert-link" href="https://coursera.org/share/2f60e2169e2fa6ec5f9110d0b24dbb62" target="_blank" rel="noopener">Domain 4</a>
+          <a class="cert-link" href="https://coursera.org/share/3d2e8870f0f12a385187c36bd0049e73" target="_blank" rel="noopener">Domain 5</a>
+          <a class="cert-link" href="https://coursera.org/share/2e67f71910d64ac6b1bf3a3ba35e514a" target="_blank" rel="noopener">Domain 6</a>
+          <a class="cert-link" href="https://coursera.org/share/4771c562d16e8714bfa699aa3afa16ba" target="_blank" rel="noopener">Domain 7</a>
+          <a class="cert-link" href="https://coursera.org/share/7578753d9a13f4aaa4d4f7eeb5528761" target="_blank" rel="noopener">Domain 8</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-head">
+          <span class="cert-provider">University of Illinois</span>
+          <span class="cert-count">7 Sertifikat</span>
+        </div>
+        <h3>Data Mining Specialization</h3>
+        <div class="cert-links">
+          <a class="cert-link" href="https://coursera.org/share/67a938051c657e19ae6e1c92d7861a72" target="_blank" rel="noopener">Sertifikat spesialisasi</a>
+          <a class="cert-link" href="https://coursera.org/share/af845316deae6377710d2f25d7752daf" target="_blank" rel="noopener">Data Visualization</a>
+          <a class="cert-link" href="https://coursera.org/share/695255a1e387a13234e21c20f49d841a" target="_blank" rel="noopener">Text Retrieval and Search Engines</a>
+          <a class="cert-link" href="https://coursera.org/share/7b99a3fcb72e9c705ec7ddddc5105818" target="_blank" rel="noopener">Text Mining and Analytics</a>
+          <a class="cert-link" href="https://coursera.org/share/a2c74500a817aa2f0ad56e8763fab966" target="_blank" rel="noopener">Pattern Discovery</a>
+          <a class="cert-link" href="https://coursera.org/share/4d21b2f5fbb58dffae9e19ac2e3332c6" target="_blank" rel="noopener">Cluster Analysis</a>
+          <a class="cert-link" href="https://coursera.org/share/bc4c58b72ab6bfc613410d05f2e2df3a" target="_blank" rel="noopener">Data Mining Project</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-head">
+          <span class="cert-provider">SkillUp</span>
+          <span class="cert-count">4 Sertifikat</span>
+        </div>
+        <h3>Enterprise Data</h3>
+        <div class="cert-links">
+          <a class="cert-link" href="https://coursera.org/share/cc2d4c1221d4ed992d7c2b68741f8558" target="_blank" rel="noopener">Enterprise Data Integration, Governance and Architecture</a>
+          <a class="cert-link" href="https://coursera.org/share/9106997db8e5ae91ec358c08386debe9" target="_blank" rel="noopener">Data Integration, Storage &amp; Migration</a>
+          <a class="cert-link" href="https://coursera.org/share/d7ffead24d08cd5a3587214f8515c0df" target="_blank" rel="noopener">Data Privacy, Security, Governance, Risk and Compliance</a>
+          <a class="cert-link" href="https://coursera.org/share/699adbaba8c719223b8a1a1b034d5724" target="_blank" rel="noopener">Enterprise Data Architecture and Operations</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-head">
+          <span class="cert-provider">University of Minnesota</span>
+          <span class="cert-count">1 Sertifikat</span>
+        </div>
+        <h3>Enterprise Systems</h3>
+        <div class="cert-links">
+          <a class="cert-link" href="https://coursera.org/share/8cdac4625560971976b786b80347f572" target="_blank" rel="noopener">Sertifikat</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-head">
+          <span class="cert-provider">IBM</span>
+          <span class="cert-count">1 Sertifikat</span>
+        </div>
+        <h3>AI Foundations: How Artificial Intelligence Works</h3>
+        <div class="cert-links">
+          <a class="cert-link" href="https://coursera.org/share/22b581ef58a426e4f4476fe7ad96c30e" target="_blank" rel="noopener">Sertifikat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     04 · LATAR BELAKANG AKADEMIS
+     ========================================================= -->
+<section class="editorial-section" id="pendidikan">
+  <div class="contour-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 600" fill="none" preserveAspectRatio="xMidYMid slice">
+      <path d="M-80 480 C 320 260, 620 560, 1020 240 C 1220 80, 1380 180, 1520 60" stroke="#111111" stroke-opacity="0.08" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">04</span>Pendidikan</div>
+        <h2 class="section-title">Latar Belakang <em>Akademis</em></h2>
+      </div>
+      <p class="section-lead">Fondasi akademis yang menggabungkan manajemen proses bisnis, tata kelola TI, audit sistem, dan rekayasa perangkat lunak.</p>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-left">
+        <span class="edu-badge">2024 – Sekarang · Semester 5</span>
+        <h3>Universitas Dian Nuswantoro (UDINUS), Semarang</h3>
+        <p class="edu-meta">Program Studi S1 Sistem Informasi</p>
+        <div class="edu-gpa">
+          <strong>3,62</strong>
+          <span>IPK Kumulatif / 4,00</span>
+        </div>
+      </div>
+      <div class="edu-right">
+        <h4>Mata Kuliah Relevan</h4>
+        <div class="comp-chips">
+          <span class="chip">Perencanaan Strategis SI</span>
+          <span class="chip">Tata Kelola dan Manajemen Layanan SI</span>
+          <span class="chip">Audit SI</span>
+          <span class="chip">Analisis dan Perancangan Sistem (Terstruktur &amp; OOP)</span>
+          <span class="chip">Manajemen Proses Bisnis</span>
+          <span class="chip">ERP</span>
+          <span class="chip">Transformasi Digital</span>
+          <span class="chip">Keamanan SI</span>
+          <span class="chip">Penambangan Data</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     05 · SIGNATURE LIME-FRAMED FOOTER
+     ========================================================= -->
+<footer class="footer-shell" id="kontak" data-nav-dark="true">
+  <div class="footer-panel">
+    <div class="footer-hero reveal">
+      <h2 class="footer-headline">Siap belajar,<br>siap <em>berkontribusi.</em></h2>
+      <div class="footer-cta-stack">
+        <p>Saya mencari kesempatan magang sebagai analis sistem atau perencana strategis TI.</p>
+        <div class="footer-cta-btns">
+          <a href="mailto:rafaelrasya123@gmail.com" class="btn-lime roll-trigger">
+            <span class="roll">Kirim Email</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12L12 4M12 4H6M12 4V10"/></svg>
+          </a>
+          <button type="button" class="btn-outline-dark roll-trigger" data-download-cv>
+            <span class="roll">Unduh CV</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3v7m0 0l-3-3m3 3l3-3M3 13h10"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-zones">
+      <div class="footer-col">
+        <h5>Halaman</h5>
+        <ul>
+          <li><a href="#top">Beranda</a></li>
+          <li><a href="#kompetensi">Kompetensi Inti</a></li>
+          <li><a href="#proyek">Portofolio Proyek</a></li>
+          <li><a href="#sertifikasi">28 Sertifikasi</a></li>
+          <li><a href="#pendidikan">Latar Belakang Akademis</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Mari Berkolaborasi</h5>
+        <ul>
+          <li><a href="mailto:rafaelrasya123@gmail.com">rafaelrasya123@gmail.com</a></li>
+          <li><a href="mailto:112202407153@mhs.dinus.ac.id">112202407153@mhs.dinus.ac.id</a></li>
+          <li><a href="tel:081393827338">081393827338</a></li>
+          <li>Kendal / Semarang, Jawa Tengah</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Kanal</h5>
+        <ul>
+          <li><a href="https://github.com/ellcodegh" target="_blank" rel="noopener">GitHub — ellcodegh ↗</a></li>
+          <li><a href="mailto:rafaelrasya123@gmail.com">Email Pribadi ↗</a></li>
+          <li><a href="https://wa.me/6281393827338" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-strip">
+      <span>© 2026 Muhammad Rafael Rasya Nasichun · Sistem Informasi, UDINUS Semarang</span>
+      <div class="footer-badges" aria-hidden="true">
+        <span>ITIL v3</span>
+        <span>CISA PREP</span>
+        <span>CISSP PREP</span>
+        <span>ANITA CASSIDY</span>
+        <span>PHP MVC</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Project Detail Modal -->
+<div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-top">
+      <span class="hof-tag" id="modalTag">TAG</span>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail">✕</button>
+    </div>
+    <h3 id="modalTitle">Judul Proyek</h3>
+    <p id="modalDesc">Deskripsi proyek.</p>
+    <div class="hof-chips" id="modalChips"></div>
+  </div>
+</div>
+
+<!-- Telemetry Easter Egg Toast (Press F1) -->
+<div class="hud-toast" id="hudToast" role="status" aria-live="polite">
+  <b>TELEMETRY // RAFAEL-05</b>
+  <span>IPK 3,62 · 28 CERTS · 9 PROJECTS · READY FOR INTERNSHIP</span>
+</div>
+
+<!-- Dedicated ATS-Friendly Print CV Sheet (Otomatis muncul saat Unduh CV / Print ke PDF) -->
+<section class="cv-print-sheet" id="cvPrintSheet" aria-hidden="true">
+  <div class="cv-head">
+    <h1>MUHAMMAD RAFAEL RASYA NASICHUN</h1>
+    <p class="cv-sub">Analis Sistem &amp; Perencanaan Strategis TI | Mahasiswa S1 Sistem Informasi</p>
+    <div class="cv-contact">
+      Kendal / Semarang, Jawa Tengah | +62 813-9382-7338 | rafaelrasya123@gmail.com | <a href="https://github.com/ellcodegh">github.com/ellcodegh</a>
+    </div>
+  </div>
+  <div class="cv-sec">
+    <h2>Profil Profesional</h2>
+    <p>Mahasiswa S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) semester 5 dengan IPK <strong>3,62/4,00</strong> dan fokus pada <strong>IT Business Analysis, Perencanaan Strategis SI, IT Governance, dan Manajemen Layanan TI</strong>. Berpengalaman menyusun analisis lingkungan bisnis, pemodelan proses &amp; pengendalian internal (DFD, Flowchart, Decision Table), evaluasi portofolio aplikasi, hingga pengembangan web PHP Native MVC. Didukung oleh <strong>28 sertifikat Coursera terverifikasi</strong> di bidang audit SI, arsitektur data, keamanan informasi, dan data mining. Terbuka untuk magang sebagai System Analyst, Business Analyst, atau IT Governance/Strategy Intern.</p>
+  </div>
+  <div class="cv-sec">
+    <h2>Pendidikan</h2>
+    <div class="cv-row-head">
+      <span class="cv-row-title">Universitas Dian Nuswantoro (UDINUS), Semarang — S1 Sistem Informasi</span>
+      <span class="cv-row-meta">2024 – Sekarang (Semester 5) | IPK 3,62 / 4,00</span>
+    </div>
+    <p><em>Mata kuliah relevan:</em> Perencanaan Strategis SI, Tata Kelola &amp; Manajemen Layanan SI, Audit SI, Analisis &amp; Perancangan Sistem (Terstruktur &amp; OOP), Manajemen Proses Bisnis, ERP, Transformasi Digital, Keamanan SI, Penambangan Data.</p>
+  </div>
+  <div class="cv-sec">
+    <h2>Pengalaman Proyek</h2>
+    <div class="cv-proj">
+      <div class="cv-row-head">
+        <span class="cv-row-title">Perencanaan Strategis Sistem Informasi PT Sumber Alfaria Trijaya Tbk (Alfamart)</span>
+        <span class="cv-row-meta">Proyek Tim Akademik</span>
+      </div>
+      <ul>
+        <li>Menyusun dokumen perencanaan strategis SI berbasis kerangka <strong>4 fase Anita Cassidy</strong>, mencakup analisis lingkungan bisnis, evaluasi portofolio aplikasi, dan rekomendasi <em>strategic alignment</em> bisnis–TI.</li>
+        <li>Menganalisis kondisi internal dan eksternal menggunakan <strong>SWOT, Porter’s Five Forces, PESTEL, Value Chain, Balanced Scorecard</strong>, serta memetakan portofolio aplikasi melalui <strong>McFarlan Strategic Grid</strong>.</li>
+      </ul>
+    </div>
+    <div class="cv-proj">
+      <div class="cv-row-head">
+        <span class="cv-row-title">Analisis Siklus Pembelian Bahan Baku UMKM Rasa Nusantara</span>
+        <span class="cv-row-meta">Proyek Tim Akademik</span>
+      </div>
+      <ul>
+        <li>Merancang <strong>Document Flowchart, DFD Level 0 &amp; 1, serta IPO Chart</strong> untuk memodelkan alur dokumen dan mekanisme <em>three-way match</em>.</li>
+        <li>Mengidentifikasi risiko pengendalian internal, menyusun <strong>Decision Table</strong> otorisasi pembayaran, dan merumuskan rekomendasi perbaikan proses bisnis.</li>
+      </ul>
+    </div>
+    <div class="cv-proj">
+      <div class="cv-row-head">
+        <span class="cv-row-title">Transformasi Digital SiTani — Sistem Digital Pertanian Desa Sidosari</span>
+        <span class="cv-row-meta">Studi Kasus Akademik</span>
+      </div>
+      <ul>
+        <li>Menganalisis lingkungan dan model bisnis dengan <strong>PESTEL, Porter’s Five Forces, dan Business Model Canvas</strong>; menyusun prioritas fitur berbasis <strong>RICE &amp; MoSCoW</strong>, <em>roadmap</em> tiga horizon, dan rencana perubahan <strong>Kotter 8 Langkah</strong>.</li>
+      </ul>
+    </div>
+    <div class="cv-proj">
+      <div class="cv-row-head">
+        <span class="cv-row-title">Manajemen Layanan TI (ITIL v3) pada Kulino, E-Learning UDINUS</span>
+        <span class="cv-row-meta">Studi Kasus Akademik</span>
+      </div>
+      <ul>
+        <li>Menyusun matriks <em>Incident &amp; Problem Management</em>, <em>flowchart</em> eskalasi bertingkat (<strong>L1–L3</strong>), <strong>CSI Register</strong>, dan laporan siklus perbaikan berkelanjutan (<strong>PDCA</strong>).</li>
+      </ul>
+    </div>
+    <div class="cv-proj">
+      <div class="cv-row-head">
+        <span class="cv-row-title">SaveBite — Aplikasi Marketplace Anti Food Waste</span>
+        <span class="cv-row-meta">Proyek Pengembangan (Sedang Berjalan)</span>
+      </div>
+      <ul>
+        <li>Merancang dan mengembangkan platform marketplace yang menghubungkan toko <em>bakery</em> dengan konsumen untuk menjual roti sisa layak konsumsi sebagai <strong>Mystery Box</strong> berdiskon menjelang tutup dengan alur pemesanan, pembayaran online, dan jadwal pengambilan di toko.</li>
+      </ul>
+    </div>
+    <div class="cv-proj">
+      <div class="cv-row-head">
+        <span class="cv-row-title">VyanTravel — Aplikasi Web E-Travel</span>
+        <span class="cv-row-meta">Proyek Pengembangan Web</span>
+      </div>
+      <ul>
+        <li>Membangun aplikasi web e-travel dengan <strong>PHP Native (arsitektur MVC &amp; PDO)</strong>, autentikasi <strong>bcrypt</strong>, <strong>Role-Based Access Control (RBAC)</strong>, pembuatan e-ticket PDF, serta integrasi <strong>API OpenWeatherMap</strong> via cURL.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cv-sec">
+    <h2>Kompetensi Inti</h2>
+    <ul>
+      <li><strong>Analisis &amp; Perencanaan Strategis TI:</strong> SWOT, PESTEL, Porter’s Five Forces, Value Chain, Balanced Scorecard, McFarlan Strategic Grid, Business Model Canvas, RICE, MoSCoW, Kotter 8 Langkah.</li>
+      <li><strong>Pemodelan Proses &amp; Manajemen Layanan TI:</strong> Document Flowchart, DFD Level 0/1, IPO Chart, Decision Table, Pengendalian Internal, ITIL v3, Incident &amp; Problem Management, SLA, CSI Register, PDCA.</li>
+      <li><strong>Pengembangan Web, UI/UX &amp; Alat:</strong> PHP Native (MVC), PDO, MySQL, JavaScript, Bootstrap 5, bcrypt &amp; RBAC, cURL API, Prototyping UI/UX, Excel, Word, PowerPoint, Draw.io, Figma, VS Code, Git &amp; GitHub.</li>
+    </ul>
+  </div>
+  <div class="cv-sec">
+    <h2>Sertifikasi Coursera (28 Sertifikat Terverifikasi)</h2>
+    <ul>
+      <li><a href="https://coursera.org/share/4868eb7c46d776e3a7b9f014f5424afc"><strong>CISA: Certified Information Systems Auditor Specialization</strong></a> (Packt — kursus persiapan CISA: audit &amp; tata kelola SI, manajemen TI, akuisisi sistem, resiliensi operasi, proteksi aset informasi; 6 sertifikat).</li>
+      <li><a href="https://coursera.org/share/cc2d4c1221d4ed992d7c2b68741f8558"><strong>Enterprise Data Integration, Governance &amp; Architecture</strong></a> (SkillUp — integrasi/migrasi data, privasi, GRC, arsitektur data; 4 sertifikat).</li>
+      <li><strong>Lainnya:</strong> <a href="https://coursera.org/share/70bbcc51b0914b9642d3d872bd435623">CISSP Specialization</a> (Infosec, kursus persiapan 8 domain) · <a href="https://coursera.org/share/67a938051c657e19ae6e1c92d7861a72">Data Mining Specialization</a> (Univ. of Illinois, 7 sertifikat) · <a href="https://coursera.org/share/8cdac4625560971976b786b80347f572">Enterprise Systems</a> (Univ. of Minnesota) · <a href="https://coursera.org/share/22b581ef58a426e4f4476fe7ad96c30e">AI Foundations</a> (IBM).</li>
+    </ul>
+  </div>
+  <div class="cv-sec">
+    <h2>Keahlian Bahasa</h2>
+    <p><strong>Bahasa Indonesia:</strong> Bahasa Ibu (Fasih) | <strong>Bahasa Inggris:</strong> Aktif — Profesional Kerja (Membaca dokumentasi teknis, menulis, dan berbicara).</p>
+  </div>
+</section>
+
+<script>
+document.documentElement.classList.add('js');
+
+(function () {
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* 1. Preloader Curtain */
+  var pre = document.getElementById('preloader');
+  var fill = document.getElementById('preloaderFill');
+  if (pre && fill && !rm) {
+    requestAnimationFrame(function () { fill.style.width = '100%'; });
+    setTimeout(function () { pre.classList.add('done'); }, 650);
+  } else if (pre) {
+    pre.classList.add('done');
+  }
+
+  /* 2. Rolling Letter-Split Kinetic Hover */
+  document.querySelectorAll('.roll').forEach(function (el) {
+    var text = el.textContent;
+    el.textContent = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      var span = document.createElement('span');
+      span.className = 'ch';
+      span.style.setProperty('--i', i);
+      span.setAttribute('data-c', ch === ' ' ? '\u00A0' : ch);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      el.appendChild(span);
+    }
+  });
+
+  /* 3. Scroll Progress & Adaptive Dark/Light Nav + Cursor */
+  var bar = document.getElementById('progressBar');
+  var nav = document.getElementById('mainNav');
+  var darkZones = Array.prototype.slice.call(document.querySelectorAll('[data-nav-dark="true"]'));
+
+  function isPointInDark(y) {
+    return darkZones.some(function (z) {
+      var r = z.getBoundingClientRect();
+      return r.top <= y && r.bottom >= y;
+    });
+  }
+
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(Math.max(window.scrollY / h, 0), 1) : 0;
+    if (bar) bar.style.transform = 'scaleX(' + p + ')';
+    if (nav) nav.classList.toggle('on-dark', isPointInDark(44));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 4. Inertial Smooth Scroll (Lenis-style vanilla lerp) */
+  var smoothY = window.scrollY;
+  var targetY = window.scrollY;
+  var isSmoothing = false;
+
+  function maxScrollY() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function smoothLoop() {
+    if (!isSmoothing) return;
+    smoothY += (targetY - smoothY) * 0.095;
+    if (Math.abs(targetY - smoothY) < 0.4) {
+      smoothY = targetY;
+      window.scrollTo(0, smoothY);
+      isSmoothing = false;
+      return;
+    }
+    window.scrollTo(0, smoothY);
+    requestAnimationFrame(smoothLoop);
+  }
+
+  function scrollToTarget(y) {
+    targetY = Math.max(0, Math.min(y, maxScrollY()));
+    if (rm) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+    if (!isSmoothing) {
+      smoothY = window.scrollY;
+      isSmoothing = true;
+      requestAnimationFrame(smoothLoop);
+    }
+  }
+
+  if (!rm) {
+    window.addEventListener('wheel', function (e) {
+      if (document.body.classList.contains('no-scroll')) return;
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      if (!isSmoothing) {
+        smoothY = window.scrollY;
+        targetY = window.scrollY;
+      }
+      var delta = e.deltaY;
+      if (e.deltaMode === 1) delta *= 32;
+      else if (e.deltaMode === 2) delta *= window.innerHeight;
+      targetY = Math.max(0, Math.min(targetY + delta, maxScrollY()));
+      if (!isSmoothing) {
+        isSmoothing = true;
+        requestAnimationFrame(smoothLoop);
+      }
+    }, { passive: false });
+
+    /* Sync jika pengguna scroll pakai scrollbar / keyboard */
+    window.addEventListener('scroll', function () {
+      if (!isSmoothing) {
+        smoothY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    }, { passive: true });
+  }
+
+  /* Smooth anchor navigation */
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var id = anchor.getAttribute('href');
+      if (!id || id === '#') return;
+      var targetEl = document.querySelector(id);
+      if (!targetEl) return;
+      e.preventDefault();
+      var top = targetEl.getBoundingClientRect().top + window.scrollY;
+      scrollToTarget(top);
+    });
+  });
+
+  /* 5. Custom Cursor (Desktop only) */
+  var dot = document.getElementById('cursorDot');
+  var ring = document.getElementById('cursorRing');
+  if (finePointer && !rm && dot && ring) {
+    document.body.classList.add('has-cursor');
+    var mx = -100, my = -100, rx = -100, ry = -100;
+    var cursorActive = false;
+
+    function tickCursor() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+      requestAnimationFrame(tickCursor);
+    }
+    requestAnimationFrame(tickCursor);
+
+    document.addEventListener('mousemove', function (e) {
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+      if (!cursorActive) {
+        rx = mx; ry = my;
+        cursorActive = true;
+      }
+      var inDark = isPointInDark(my) || document.getElementById('menuDrawer').classList.contains('open') || document.getElementById('projectModal').classList.contains('open');
+      dot.classList.toggle('on-dark', inDark);
+      ring.classList.toggle('on-dark', inDark);
+    }, { passive: true });
+
+    document.addEventListener('mouseover', function (e) {
+      var t = e.target;
+      var card = t.closest('.hof-card');
+      var cert = t.closest('.cert-link');
+      var interactive = t.closest('a, button, .chip');
+
+      ring.classList.remove('is-hover', 'is-pill');
+      dot.classList.remove('hidden');
+      ring.textContent = '';
+
+      if (card) {
+        ring.classList.add('is-pill');
+        ring.textContent = 'VIEW';
+        dot.classList.add('hidden');
+      } else if (cert) {
+        ring.classList.add('is-pill');
+        ring.textContent = 'OPEN ↗';
+        dot.classList.add('hidden');
+      } else if (interactive) {
+        ring.classList.add('is-hover');
+      }
+    });
+
+    document.addEventListener('mousedown', function () { ring.classList.add('is-down'); });
+    document.addEventListener('mouseup', function () { ring.classList.remove('is-down'); });
+    document.addEventListener('mouseleave', function () {
+      mx = -100; my = -100;
+      dot.style.transform = 'translate3d(-100px,-100px,0)';
+    });
+  }
+
+  /* 6. Fullscreen Menu Drawer */
+  var drawer = document.getElementById('menuDrawer');
+  var openBtn = document.getElementById('openMenuBtn');
+  var closeBtn = document.getElementById('closeMenuBtn');
+
+  function toggleDrawer(state) {
+    drawer.classList.toggle('open', state);
+    drawer.setAttribute('aria-hidden', String(!state));
+    document.body.classList.toggle('no-scroll', state);
+  }
+  if (openBtn) openBtn.addEventListener('click', function () { toggleDrawer(true); });
+  if (closeBtn) closeBtn.addEventListener('click', function () { toggleDrawer(false); });
+  document.querySelectorAll('.drawer-link').forEach(function (a) {
+    a.addEventListener('click', function () { toggleDrawer(false); });
+  });
+
+  /* 7. Tombol Unduh CV (Print-to-PDF ATS CV) */
+  document.querySelectorAll('[data-download-cv]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      toggleDrawer(false);
+      setTimeout(function () { window.print(); }, 120);
+    });
+  });
+
+  /* 8. Hero Card Subtle 3D Tilt */
+  var heroCard = document.getElementById('heroCard');
+  if (heroCard && !rm) {
+    heroCard.addEventListener('mousemove', function (e) {
+      var r = heroCard.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      heroCard.style.transform = 'perspective(900px) rotateY(' + (x * 7) + 'deg) rotateX(' + (-y * 7) + 'deg)';
+    });
+    heroCard.addEventListener('mouseleave', function () {
+      heroCard.style.transform = '';
+    });
+  }
+
+  /* 9. Project Filtering + Dual-Split Jump Buttons */
+  var filterBar = document.getElementById('filterBar');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#projectGrid .hof-card'));
+  var projCount = document.getElementById('projCount');
+  if (projCount) projCount.dataset.n = cards.length;
+
+  function applyFilter(key) {
+    filterBar.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.k === key);
+    });
+    cards.forEach(function (c) {
+      c.classList.toggle('hidden', key !== 'all' && c.dataset.k !== key);
+    });
+  }
+
+  if (filterBar) {
+    filterBar.addEventListener('click', function (e) {
+      var btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      applyFilter(btn.dataset.k);
+    });
+  }
+
+  document.querySelectorAll('[data-jump-filter]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      applyFilter(link.getAttribute('data-jump-filter'));
+    });
+  });
+
+  /* 10. Project Detail Modal */
+  var modal = document.getElementById('projectModal');
+  var modalClose = document.getElementById('modalClose');
+  var mTag = document.getElementById('modalTag');
+  var mTitle = document.getElementById('modalTitle');
+  var mDesc = document.getElementById('modalDesc');
+  var mChips = document.getElementById('modalChips');
+
+  function openModal(card) {
+    mTag.textContent = card.dataset.idx + ' · ' + card.dataset.tag;
+    mTitle.textContent = card.dataset.title;
+    mDesc.textContent = card.dataset.desc;
+    mChips.innerHTML = '';
+    (card.dataset.chips || '').split(',').forEach(function (c) {
+      if (!c.trim()) return;
+      var s = document.createElement('span');
+      s.textContent = c.trim();
+      mChips.appendChild(s);
+    });
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+  }
+
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () { openModal(c); });
+  });
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  /* 11. Keyboard Shortcuts (Esc & F1 Easter Egg) */
+  var toast = document.getElementById('hudToast');
+  var toastTimer;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      toggleDrawer(false);
+      closeModal();
+    }
+    if (e.key === 'F1') {
+      e.preventDefault();
+      if (toast) {
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3500);
+      }
+    }
+  });
+
+  /* 12. Animated Counters & Scroll Reveals */
+  function animateCount(el) {
+    var n = parseFloat(el.dataset.n);
+    var d = parseInt(el.dataset.d || '0', 10);
+    function fmt(v) { return v.toFixed(d).replace('.', ','); }
+    if (rm) { el.textContent = fmt(n); return; }
+    var start = performance.now();
+    (function step(now) {
+      var p = Math.min((now - start) / 1000, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(n * eased);
+      if (p < 1) requestAnimationFrame(step);
+    })(start);
+  }
+
+  var reveals = document.querySelectorAll('.reveal');
+  var statNums = document.querySelectorAll('.stat-num');
+  statNums.forEach(function (s) { s.textContent = rm ? String(s.dataset.n).replace('.', ',') : '0'; });
+
+  if ('IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          ro.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(function (el) { ro.observe(el); });
+
+    var statsBar = document.getElementById('statsBar');
+    if (statsBar) {
+      var so = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          statNums.forEach(animateCount);
+          so.disconnect();
+        }
+      }, { threshold: 0.2 });
+      so.observe(statsBar);
+    }
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+    statNums.forEach(animateCount);
+  }
+
+  /* 13. Console Easter Egg */
+  console.log(
+    '%c RAFAEL // RN-05 %c S1 Sistem Informasi UDINUS · IPK 3,62 · 28 Certs ',
+    'background:#D2FF00;color:#111;font-weight:900;padding:6px 10px;border-radius:4px 0 0 4px;',
+    'background:#141612;color:#F2F4EC;font-weight:600;padding:6px 10px;border-radius:0 4px 4px 0;'
+  );
+})();
+</script>
+</body>
+</html>
