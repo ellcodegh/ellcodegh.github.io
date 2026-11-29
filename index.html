@@ -1735,11 +1735,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   </div>
 
   <div class="nav-actions">
-    <!-- Tip: jika sudah punya file PDF sendiri, ganti button ini menjadi <a href="CV_Rafael.pdf" download ...> -->
-    <button type="button" class="btn-lime roll-trigger" data-download-cv>
+    <a href="./CV_Muhammad_Rafael_Rasya_Nasichun.pdf" download="CV_Muhammad_Rafael_Rasya_Nasichun.pdf" class="btn-lime roll-trigger" data-download-cv>
       <span class="roll">Unduh CV</span>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3v7m0 0l-3-3m3 3l3-3M3 13h10"/></svg>
-    </button>
+    </a>
     <button type="button" class="menu-btn" id="openMenuBtn" aria-label="Buka menu">
       <span>Menu</span>
       <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
@@ -1781,7 +1780,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
         <h4>Kanal &amp; Dokumen</h4>
         <a href="https://github.com/ellcodegh" target="_blank" rel="noopener">github.com/ellcodegh ↗</a>
         <p style="margin-bottom:12px">Kendal / Semarang, Jawa Tengah</p>
-        <button type="button" class="btn-lime" data-download-cv>Unduh CV (PDF) ↓</button>
+        <a href="./CV_Muhammad_Rafael_Rasya_Nasichun.pdf" download="CV_Muhammad_Rafael_Rasya_Nasichun.pdf" class="btn-lime" style="display:inline-flex;color:var(--ink)" data-download-cv>Unduh CV (PDF) ↓</a>
       </div>
     </div>
   </div>
@@ -1849,10 +1848,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
             <span class="roll">Lihat Proyek</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12L12 4M12 4H6M12 4V10"/></svg>
           </a>
-          <button type="button" class="btn-dark roll-trigger" data-download-cv>
+          <a href="./CV_Muhammad_Rafael_Rasya_Nasichun.pdf" download="CV_Muhammad_Rafael_Rasya_Nasichun.pdf" class="btn-dark roll-trigger" data-download-cv>
             <span class="roll">Unduh CV</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3v7m0 0l-3-3m3 3l3-3M3 13h10"/></svg>
-          </button>
+          </a>
           <a href="#kontak" class="btn-outline roll-trigger">
             <span class="roll">Kontak</span>
           </a>
@@ -2423,10 +2422,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
             <span class="roll">Kirim Email</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12L12 4M12 4H6M12 4V10"/></svg>
           </a>
-          <button type="button" class="btn-outline-dark roll-trigger" data-download-cv>
+          <a href="./CV_Muhammad_Rafael_Rasya_Nasichun.pdf" download="CV_Muhammad_Rafael_Rasya_Nasichun.pdf" class="btn-outline-dark roll-trigger" data-download-cv>
             <span class="roll">Unduh CV</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3v7m0 0l-3-3m3 3l3-3M3 13h10"/></svg>
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -2802,11 +2801,10 @@ document.documentElement.classList.add('js');
     a.addEventListener('click', function () { toggleDrawer(false); });
   });
 
-  /* 7. Tombol Unduh CV (Print-to-PDF ATS CV) */
-  document.querySelectorAll('[data-download-cv]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
+  /* 7. Tombol Unduh CV (Langsung unduh file PDF; tutup drawer jika terbuka) */
+  document.querySelectorAll('[data-download-cv]').forEach(function (link) {
+    link.addEventListener('click', function () {
       toggleDrawer(false);
-      setTimeout(function () { window.print(); }, 120);
     });
   });
 
