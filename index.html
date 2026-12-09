@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RAFAEL — Muhammad Rafael Rasya Nasichun | Sistem Informasi UDINUS</title>
-<meta name="description" content="Portofolio Muhammad Rafael Rasya Nasichun (Rafael), mahasiswa S1 Sistem Informasi UDINUS Semarang. Fokus pada Analis Sistem, Perencanaan Strategis TI, ITSM, dan Pengembangan Web.">
+<meta name="description" content="Portofolio Muhammad Rafael Rasya Nasichun (Rafael), mahasiswa S1 Sistem Informasi UDINUS Semarang. Fokus pada AI Automation, Data Analytics, IT Support (ITIL v3), dan Pengembangan Web.">
 <link rel="canonical" href="https://ellcodegh.github.io/">
 <meta name="theme-color" content="#141612">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141612'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23D2FF00'%3ERN%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ellcodegh.github.io/">
 <meta property="og:title" content="Muhammad Rafael Rasya Nasichun — Portofolio Sistem Informasi UDINUS">
-<meta property="og:description" content="Mahasiswa S1 Sistem Informasi UDINUS (IPK 3,62) · Analis Sistem, Perencanaan Strategis TI, ITIL v3, PHP MVC, 9 Proyek &amp; 28 Sertifikat Coursera.">
+<meta property="og:description" content="Mahasiswa S1 Sistem Informasi UDINUS (IPK 3,62) · AI Automation (Python), Data Mining, ITIL v3, PHP MVC, 10 Proyek &amp; 28 Sertifikat Coursera.">
 <meta property="og:image" content="https://ellcodegh.github.io/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Muhammad Rafael Rasya Nasichun — Portofolio Sistem Informasi UDINUS">
-<meta name="twitter:description" content="Analis Sistem &amp; Perencanaan Strategis TI · IPK 3,62 · 9 Proyek &amp; 28 Sertifikat Coursera.">
+<meta name="twitter:description" content="AI Automation, Data Analytics &amp; IT Support · IPK 3,62 · 10 Proyek &amp; 28 Sertifikat Coursera.">
 <meta name="twitter:image" content="https://ellcodegh.github.io/og-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -670,6 +670,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .telemetry-strip .dot {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--ink);
   box-shadow: 0 0 0 3px var(--lime);
@@ -1604,6 +1605,15 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   line-height: 1.65;
   color: var(--dark-muted);
 }
+.modal-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.modal-actions.hidden {
+  display: none;
+}
 
 .hud-toast {
   position: fixed;
@@ -1681,6 +1691,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 
 @media (max-width: 780px) {
+  .nav { padding: 12px 14px; gap: 8px; }
+  .nav-actions { gap: 6px; }
+  .nav-actions .btn-lime, .menu-btn { padding: 10px 12px; font-size: 11px; }
   .nav-links-desktop { display: none; }
   .stats-bar { grid-template-columns: repeat(2, 1fr); }
   .stat-cell:nth-child(2) { border-right: 0; }
@@ -1768,7 +1781,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
     <div class="drawer-info">
       <div>
         <h4>Status Saat Ini</h4>
-        <p style="color:var(--dark-ink)">Terbuka untuk magang sebagai Analis Sistem &amp; Perencanaan Strategis TI.</p>
+        <p style="color:var(--dark-ink)">Terbuka untuk magang di bidang AI Automation, Data Analytics, dan IT Support (siap onsite Yogyakarta &amp; Solo).</p>
       </div>
       <div>
         <h4>Kontak Langsung</h4>
@@ -1805,7 +1818,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
   <div class="wrap">
     <div class="telemetry-strip">
-      <span class="live-tag"><span class="dot"></span>Terbuka untuk magang · Analis Sistem &amp; Perencanaan Strategis TI</span>
+      <span class="live-tag"><span class="dot"></span>Terbuka untuk magang · AI Automation, Data Analytics &amp; IT Support (Yogyakarta &amp; Solo)</span>
       <span>UDINUS SEMARANG // SEMESTER 5</span>
     </div>
 
@@ -1840,7 +1853,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
           <span class="line"><span class="italic-lime">Nasichun</span></span>
         </h1>
         <p class="hero-lead">
-          <strong>Rafael</strong> — mahasiswa S1 Sistem Informasi UDINUS Semarang. Menerjemahkan strategi bisnis menjadi sistem informasi yang terencana dan terukur.
+          <strong>Rafael</strong> — mahasiswa S1 Sistem Informasi UDINUS Semarang. Menggabungkan otomatisasi AI berbasis Python, analisis data, dan rekayasa sistem untuk alur kerja yang terukur.
         </p>
 
         <div class="hero-cta-row">
@@ -1882,7 +1895,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
         <span class="stat-label">Sertifikat Coursera</span>
       </div>
       <div class="stat-cell">
-        <span class="stat-num" id="projCount" data-n="9">0</span>
+        <span class="stat-num" id="projCount" data-n="10">0</span>
         <span class="stat-label">Proyek Terkurasi</span>
       </div>
     </div>
@@ -1892,25 +1905,25 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 <!-- High-Voltage Lime Marquee -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Perencanaan Strategis SI</span><span class="marquee-sep"></span>
-    <span>Analisis Sistem</span><span class="marquee-sep"></span>
-    <span>ITIL v3</span><span class="marquee-sep"></span>
-    <span>DFD</span><span class="marquee-sep"></span>
-    <span>Balanced Scorecard</span><span class="marquee-sep"></span>
-    <span>Audit SI</span><span class="marquee-sep"></span>
-    <span>Tata Kelola TI</span><span class="marquee-sep"></span>
+    <span>AI Automation</span><span class="marquee-sep"></span>
+    <span>Python</span><span class="marquee-sep"></span>
+    <span>Gemini API</span><span class="marquee-sep"></span>
     <span>Data Mining</span><span class="marquee-sep"></span>
+    <span>ITIL v3</span><span class="marquee-sep"></span>
+    <span>REST API</span><span class="marquee-sep"></span>
     <span>PHP MVC</span><span class="marquee-sep"></span>
+    <span>MySQL</span><span class="marquee-sep"></span>
+    <span>Analisis Sistem</span><span class="marquee-sep"></span>
     <span>Figma</span><span class="marquee-sep"></span>
-    <span>Perencanaan Strategis SI</span><span class="marquee-sep"></span>
-    <span>Analisis Sistem</span><span class="marquee-sep"></span>
-    <span>ITIL v3</span><span class="marquee-sep"></span>
-    <span>DFD</span><span class="marquee-sep"></span>
-    <span>Balanced Scorecard</span><span class="marquee-sep"></span>
-    <span>Audit SI</span><span class="marquee-sep"></span>
-    <span>Tata Kelola TI</span><span class="marquee-sep"></span>
+    <span>AI Automation</span><span class="marquee-sep"></span>
+    <span>Python</span><span class="marquee-sep"></span>
+    <span>Gemini API</span><span class="marquee-sep"></span>
     <span>Data Mining</span><span class="marquee-sep"></span>
+    <span>ITIL v3</span><span class="marquee-sep"></span>
+    <span>REST API</span><span class="marquee-sep"></span>
     <span>PHP MVC</span><span class="marquee-sep"></span>
+    <span>MySQL</span><span class="marquee-sep"></span>
+    <span>Analisis Sistem</span><span class="marquee-sep"></span>
     <span>Figma</span><span class="marquee-sep"></span>
   </div>
 </div>
@@ -1941,9 +1954,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
       <article class="split-panel dark-card reveal">
         <div>
-          <span class="split-tag">Track 02 · Implementasi &amp; Produk</span>
+          <span class="split-tag">Track 02 · Implementasi &amp; Otomatisasi</span>
           <h3 class="split-title">IN<br><em style="color:var(--lime)">BUILD</em></h3>
-          <p class="split-desc">Pengembangan aplikasi web PHP Native MVC, PDO, RBAC, integrasi API, JavaScript murni, hingga perancangan antarmuka dan prototipe interaktif di Figma.</p>
+          <p class="split-desc">Otomatisasi AI dengan Python &amp; Gemini API, pengembangan aplikasi web PHP Native MVC, PDO, RBAC, integrasi REST API, hingga perancangan antarmuka di Figma.</p>
         </div>
         <div>
           <a href="#proyek" data-jump-filter="d" class="btn-lime roll-trigger"><span class="roll">Eksplor Produk</span></a>
@@ -2018,22 +2031,24 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
       <div class="comp-row reveal">
         <div class="comp-num">04</div>
         <div class="comp-title">
-          <h3>Pengembangan Web &amp; UI/UX</h3>
-          <div class="comp-basis">Implementasi full-stack web, keamanan dasar, dan prototyping</div>
+          <h3>Otomatisasi AI, Data &amp; Web</h3>
+          <div class="comp-basis">Otomatisasi alur kerja, analisis data, full-stack web, dan prototyping</div>
         </div>
         <div class="comp-chips">
+          <span class="chip">Python</span>
+          <span class="chip">Gemini API</span>
+          <span class="chip">AI Automation</span>
+          <span class="chip">unittest</span>
+          <span class="chip">Data Mining</span>
           <span class="chip">PHP Native MVC</span>
           <span class="chip">PDO</span>
-          <span class="chip">Bootstrap 5</span>
-          <span class="chip">JavaScript</span>
+          <span class="chip">JavaScript &amp; AJAX</span>
+          <span class="chip">cURL REST API</span>
           <span class="chip">bcrypt &amp; RBAC</span>
-          <span class="chip">cURL API</span>
-          <span class="chip">Prototyping</span>
           <span class="chip">MySQL</span>
+          <span class="chip">Bootstrap 5</span>
           <span class="chip">Git &amp; GitHub</span>
-          <span class="chip">VS Code</span>
           <span class="chip">Figma</span>
-          <span class="chip">Draw.io</span>
           <span class="chip">Excel</span>
         </div>
       </div>
@@ -2055,10 +2070,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
     </div>
 
     <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter proyek">
-      <button type="button" class="filter-btn active" data-k="all">Semua (09)</button>
+      <button type="button" class="filter-btn active" data-k="all">Semua (10)</button>
       <button type="button" class="filter-btn" data-k="a">Analisis &amp; Strategi (03)</button>
       <button type="button" class="filter-btn" data-k="l">Layanan TI (02)</button>
-      <button type="button" class="filter-btn" data-k="d">Pengembangan &amp; Desain (04)</button>
+      <button type="button" class="filter-btn" data-k="d">Pengembangan &amp; AI (05)</button>
     </div>
 
     <div class="hof-grid" id="projectGrid">
@@ -2171,9 +2186,31 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
         </div>
       </article>
 
-      <article class="hof-card reveal" data-k="d" data-idx="06" data-tag="Sedang berjalan" data-title="SaveBite — Marketplace Anti Food Waste" data-desc="Aplikasi yang menghubungkan toko bakery dengan konsumen. Roti sisa yang masih layak dijual sebagai Mystery Box berdiskon menjelang tutup, dipesan dan dibayar online, lalu diambil di toko sesuai jadwal." data-chips="Marketplace,Mystery Box,Food waste">
+      <article class="hof-card reveal" data-k="d" data-idx="06" data-tag="AI Automation" data-title="AI Customer Inbox Triager — Otomatisasi Klasifikasi Pesan" data-desc="Alat otomatisasi Python (Standard Library) yang membaca pesan pelanggan dari CSV, mengelompokkan kategori serta prioritas, dan menyusun laporan harian beserta draf balasan otomatis. Mendukung Gemini API (gemini-2.5-flash) dengan output JSON dan automatic fallback ke aturan offline, terverifikasi 6 unit test (unittest)." data-chips="Python,Gemini API,Automation,unittest" data-url="https://github.com/ellcodegh/ai-automation-mini">
         <div>
-          <div class="hof-card-top"><span class="hof-tag">Sedang berjalan</span><span class="hof-idx">06</span></div>
+          <div class="hof-card-top"><span class="hof-tag">AI Automation</span><span class="hof-idx">06</span></div>
+          <div class="hof-art" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <rect x="12" y="18" width="24" height="16" rx="4" stroke="#D2FF00" stroke-width="2"/>
+              <rect x="12" y="46" width="24" height="16" rx="4" stroke="#F2F4EC" stroke-opacity="0.35" stroke-width="2"/>
+              <rect x="48" y="30" width="20" height="20" rx="5" fill="#D2FF00"/>
+              <path d="M36 26 H42 V40 H48 M36 54 H42 V40" stroke="#F2F4EC" stroke-opacity="0.55" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div class="hof-body">
+            <h3>AI Customer Inbox Triager</h3>
+            <p>Otomatisasi Python untuk klasifikasi pesan CSV, prioritas komplain, draf balasan, dan laporan harian via Gemini API dengan fallback aturan offline.</p>
+          </div>
+        </div>
+        <div class="hof-foot">
+          <div class="hof-chips"><span>Python</span><span>Gemini API</span><span>Automation</span><span>unittest</span></div>
+          <span class="hof-more" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="hof-card reveal" data-k="d" data-idx="07" data-tag="Sedang berjalan" data-title="SaveBite — Marketplace Anti Food Waste" data-desc="Aplikasi yang menghubungkan toko bakery dengan konsumen. Roti sisa yang masih layak dijual sebagai Mystery Box berdiskon menjelang tutup, dipesan dan dibayar online, lalu diambil di toko sesuai jadwal." data-chips="Marketplace,Mystery Box,Food waste">
+        <div>
+          <div class="hof-card-top"><span class="hof-tag">Sedang berjalan</span><span class="hof-idx">07</span></div>
           <div class="hof-art" aria-hidden="true">
             <svg viewBox="0 0 80 80" fill="none">
               <path d="M40 16 L64 28 V52 L40 64 L16 52 V28 Z" stroke="#D2FF00" stroke-width="2.2"/>
@@ -2192,9 +2229,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
         </div>
       </article>
 
-      <article class="hof-card reveal" data-k="d" data-idx="07" data-tag="Web" data-title="VyanTravel — Aplikasi E-Travel" data-desc="Aplikasi web e-travel dengan PHP Native, arsitektur MVC dan PDO. Mengimplementasikan autentikasi bcrypt, role-based access control, pembuatan e-ticket PDF, serta integrasi API OpenWeatherMap." data-chips="PHP,PDO,Bootstrap 5,cURL">
+      <article class="hof-card reveal" data-k="d" data-idx="08" data-tag="Web" data-title="VyanTravel — Aplikasi E-Travel" data-desc="Aplikasi web e-travel dengan PHP Native, arsitektur MVC dan PDO. Mengimplementasikan autentikasi bcrypt, role-based access control, manajemen booking admin, serta integrasi API penerbangan dan hotel (Aviationstack &amp; RapidAPI Booking) via cURL." data-chips="PHP,PDO,MySQL,cURL API" data-url="https://github.com/ellcodegh/VyanTravel-tour-booking">
         <div>
-          <div class="hof-card-top"><span class="hof-tag">Web</span><span class="hof-idx">07</span></div>
+          <div class="hof-card-top"><span class="hof-tag">Web</span><span class="hof-idx">08</span></div>
           <div class="hof-art" aria-hidden="true">
             <svg viewBox="0 0 80 80" fill="none">
               <circle cx="40" cy="40" r="24" stroke="#F2F4EC" stroke-opacity="0.3" stroke-width="1.8"/>
@@ -2203,18 +2240,18 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
           </div>
           <div class="hof-body">
             <h3>VyanTravel — Aplikasi E-Travel</h3>
-            <p>Aplikasi web e-travel dengan PHP Native, arsitektur MVC dan PDO. Mengimplementasikan autentikasi bcrypt, role-based access control, pembuatan e-ticket PDF, serta integrasi API OpenWeatherMap.</p>
+            <p>Aplikasi web e-travel dengan PHP Native MVC dan PDO. Dilengkapi autentikasi bcrypt, role-based access control, serta integrasi API penerbangan dan hotel via cURL.</p>
           </div>
         </div>
         <div class="hof-foot">
-          <div class="hof-chips"><span>PHP</span><span>PDO</span><span>Bootstrap 5</span><span>cURL</span></div>
+          <div class="hof-chips"><span>PHP</span><span>PDO</span><span>MySQL</span><span>cURL API</span></div>
           <span class="hof-more" aria-hidden="true">↗</span>
         </div>
       </article>
 
-      <article class="hof-card reveal" data-k="d" data-idx="08" data-tag="UI/UX" data-title="MuncakYuk — Prototipe Aplikasi Hiking" data-desc="Palet warna Forest Canopy, mockup multi-layar, dan prototipe HTML interaktif." data-chips="Mockup,Prototype">
+      <article class="hof-card reveal" data-k="d" data-idx="09" data-tag="UI/UX" data-title="MuncakYuk — Prototipe Aplikasi Hiking" data-desc="Palet warna Forest Canopy, mockup multi-layar, dan prototipe HTML interaktif." data-chips="Mockup,Prototype">
         <div>
-          <div class="hof-card-top"><span class="hof-tag">UI/UX</span><span class="hof-idx">08</span></div>
+          <div class="hof-card-top"><span class="hof-tag">UI/UX</span><span class="hof-idx">09</span></div>
           <div class="hof-art" aria-hidden="true">
             <svg viewBox="0 0 80 80" fill="none">
               <path d="M12 58 L34 24 L48 44 L56 34 L68 58 Z" stroke="#D2FF00" stroke-width="2.2" stroke-linejoin="round"/>
@@ -2232,9 +2269,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
         </div>
       </article>
 
-      <article class="hof-card reveal" data-k="d" data-idx="09" data-tag="Web" data-title="Aplikasi Manajemen Inventaris" data-desc="Aplikasi satu file dengan pola MVC menggunakan JavaScript murni." data-chips="JavaScript,MVC">
+      <article class="hof-card reveal" data-k="d" data-idx="10" data-tag="Web" data-title="Aplikasi Manajemen Inventaris &amp; Live Search Mahasiswa" data-desc="Aplikasi inventaris barang berbasis PHP Native PDO lengkap dengan autentikasi session dan pembuatan thumbnail otomatis GD (projekInventaris), serta aplikasi data mahasiswa MVC dengan pencarian live AJAX dan ekspor Excel/PDF (ajaxkampus)." data-chips="PHP PDO,MySQL,AJAX,MVC" data-url="https://github.com/ellcodegh/projekInventaris">
         <div>
-          <div class="hof-card-top"><span class="hof-tag">Web</span><span class="hof-idx">09</span></div>
+          <div class="hof-card-top"><span class="hof-tag">Web</span><span class="hof-idx">10</span></div>
           <div class="hof-art" aria-hidden="true">
             <svg viewBox="0 0 80 80" fill="none">
               <rect x="14" y="18" width="52" height="12" rx="4" fill="#D2FF00"/>
@@ -2244,11 +2281,11 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
           </div>
           <div class="hof-body">
             <h3>Aplikasi Manajemen Inventaris</h3>
-            <p>Aplikasi satu file dengan pola MVC menggunakan JavaScript murni.</p>
+            <p>Aplikasi inventaris PHP Native PDO dengan auto-thumbnail GD serta aplikasi data mahasiswa MVC dengan live search AJAX dan ekspor Excel/PDF.</p>
           </div>
         </div>
         <div class="hof-foot">
-          <div class="hof-chips"><span>JavaScript</span><span>MVC</span></div>
+          <div class="hof-chips"><span>PHP PDO</span><span>MySQL</span><span>AJAX</span><span>MVC</span></div>
           <span class="hof-more" aria-hidden="true">↗</span>
         </div>
       </article>
@@ -2485,27 +2522,30 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
     <h3 id="modalTitle">Judul Proyek</h3>
     <p id="modalDesc">Deskripsi proyek.</p>
     <div class="hof-chips" id="modalChips"></div>
+    <div class="modal-actions hidden" id="modalActions">
+      <a id="modalLink" href="#" target="_blank" rel="noopener" class="btn-lime">Buka Repository GitHub ↗</a>
+    </div>
   </div>
 </div>
 
 <!-- Telemetry Easter Egg Toast (Press F1) -->
 <div class="hud-toast" id="hudToast" role="status" aria-live="polite">
   <b>TELEMETRY // RAFAEL-05</b>
-  <span>IPK 3,62 · 28 CERTS · 9 PROJECTS · READY FOR INTERNSHIP</span>
+  <span>IPK 3,62 · 28 CERTS · 10 PROJECTS · READY FOR INTERNSHIP</span>
 </div>
 
 <!-- Dedicated ATS-Friendly Print CV Sheet (Otomatis muncul saat Unduh CV / Print ke PDF) -->
 <section class="cv-print-sheet" id="cvPrintSheet" aria-hidden="true">
   <div class="cv-head">
     <h1>MUHAMMAD RAFAEL RASYA NASICHUN</h1>
-    <p class="cv-sub">Analis Sistem &amp; Perencanaan Strategis TI | Mahasiswa S1 Sistem Informasi</p>
+    <p class="cv-sub">AI Automation, Data Analytics &amp; IT Support | Mahasiswa S1 Sistem Informasi</p>
     <div class="cv-contact">
-      Kendal / Semarang, Jawa Tengah | +62 813-9382-7338 | rafaelrasya123@gmail.com | <a href="https://ellcodegh.github.io/">ellcodegh.github.io</a> | <a href="https://github.com/ellcodegh">github.com/ellcodegh</a>
+      Semarang / Kendal (Siap Onsite: Yogyakarta &amp; Solo) | +62 813-9382-7338 | rafaelrasya123@gmail.com | <a href="https://ellcodegh.github.io/">ellcodegh.github.io</a> | <a href="https://github.com/ellcodegh">github.com/ellcodegh</a>
     </div>
   </div>
   <div class="cv-sec">
     <h2>Profil Profesional</h2>
-    <p>Mahasiswa S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) semester 5 dengan IPK <strong>3,62/4,00</strong> dan fokus pada <strong>IT Business Analysis, Perencanaan Strategis SI, IT Governance, dan Manajemen Layanan TI</strong>. Berpengalaman menyusun analisis lingkungan bisnis, pemodelan proses &amp; pengendalian internal (DFD, Flowchart, Decision Table), evaluasi portofolio aplikasi, hingga pengembangan web PHP Native MVC. Didukung oleh <strong>28 sertifikat Coursera terverifikasi</strong> di bidang audit SI, arsitektur data, keamanan informasi, dan data mining. Terbuka untuk magang sebagai System Analyst, Business Analyst, atau IT Governance/Strategy Intern.</p>
+    <p>Mahasiswa S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) semester 5 dengan IPK <strong>3,62/4,00</strong> yang berfokus pada <strong>AI Automation, Data Analytics, dan IT Support / Manajemen Layanan TI</strong>. Berpengalaman membangun skrip otomatisasi <strong>Python</strong> berbasis <strong>Gemini API</strong> dengan aturan <em>fallback</em>, mengintegrasikan REST API eksternal &amp; basis data relasional (MySQL, PDO, cURL), serta menyusun alur eskalasi dukungan teknis berbasis <strong>ITIL v3 (L1–L3, SLA, PDCA)</strong>. Didukung <strong>28 sertifikat Coursera terverifikasi</strong>, termasuk <em>Data Mining Specialization</em> (7 sertifikat), <em>Enterprise Data Integration &amp; Architecture</em> (4 sertifikat), dan <em>AI Foundations</em> (IBM). Siap berkontribusi secara <strong>onsite di Yogyakarta atau Solo</strong>.</p>
   </div>
   <div class="cv-sec">
     <h2>Pendidikan</h2>
@@ -2513,81 +2553,61 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
       <span class="cv-row-title">Universitas Dian Nuswantoro (UDINUS), Semarang — S1 Sistem Informasi</span>
       <span class="cv-row-meta">2024 – Sekarang (Semester 5) | IPK 3,62 / 4,00</span>
     </div>
-    <p><em>Mata kuliah relevan:</em> Perencanaan Strategis SI, Tata Kelola &amp; Manajemen Layanan SI, Audit SI, Analisis &amp; Perancangan Sistem (Terstruktur &amp; OOP), Manajemen Proses Bisnis, ERP, Transformasi Digital, Keamanan SI, Penambangan Data.</p>
+    <p><em>Mata kuliah relevan:</em> Penambangan Data (Data Mining), Tata Kelola &amp; Manajemen Layanan SI, Analisis &amp; Perancangan Sistem, Manajemen Proses Bisnis, Transformasi Digital, ERP, Audit SI, Keamanan SI.</p>
   </div>
   <div class="cv-sec">
     <h2>Pengalaman Proyek</h2>
     <div class="cv-proj">
       <div class="cv-row-head">
-        <span class="cv-row-title">Perencanaan Strategis Sistem Informasi PT Sumber Alfaria Trijaya Tbk (Alfamart)</span>
-        <span class="cv-row-meta">Proyek Tim Akademik</span>
+        <span class="cv-row-title">AI Customer Inbox Triager — Otomatisasi Klasifikasi Pesan Pelanggan</span>
+        <span class="cv-row-meta">github.com/ellcodegh/ai-automation-mini</span>
       </div>
       <ul>
-        <li>Menyusun dokumen perencanaan strategis SI berbasis kerangka <strong>4 fase Anita Cassidy</strong>, mencakup analisis lingkungan bisnis, evaluasi portofolio aplikasi, dan rekomendasi <em>strategic alignment</em> bisnis–TI.</li>
-        <li>Menganalisis kondisi internal dan eksternal menggunakan <strong>SWOT, Porter’s Five Forces, PESTEL, Value Chain, Balanced Scorecard</strong>, serta memetakan portofolio aplikasi melalui <strong>McFarlan Strategic Grid</strong>.</li>
+        <li>Membangun pipeline otomatisasi <strong>Python</strong> (Standard Library) untuk mengklasifikasikan pesan pelanggan CSV, menyusun laporan harian Markdown, dan draf balasan otomatis menggunakan <strong>Gemini API (JSON)</strong> dengan <em>fallback</em> aturan offline serta <strong>6 unit test (<code>unittest</code>)</strong>.</li>
       </ul>
     </div>
     <div class="cv-proj">
       <div class="cv-row-head">
-        <span class="cv-row-title">Analisis Siklus Pembelian Bahan Baku UMKM Rasa Nusantara</span>
-        <span class="cv-row-meta">Proyek Tim Akademik</span>
+        <span class="cv-row-title">VyanTravel — Aplikasi Web E-Travel &amp; Integrasi REST API</span>
+        <span class="cv-row-meta">github.com/ellcodegh/VyanTravel-tour-booking</span>
       </div>
       <ul>
-        <li>Merancang <strong>Document Flowchart, DFD Level 0 &amp; 1, serta IPO Chart</strong> untuk memodelkan alur dokumen dan mekanisme <em>three-way match</em>.</li>
-        <li>Mengidentifikasi risiko pengendalian internal, menyusun <strong>Decision Table</strong> otorisasi pembayaran, dan merumuskan rekomendasi perbaikan proses bisnis.</li>
+        <li>Mengembangkan aplikasi web reservasi dengan <strong>PHP Native (MVC &amp; PDO)</strong>, <strong>MySQL</strong>, autentikasi <code>bcrypt</code>, RBAC, serta integrasi API penerbangan &amp; hotel (Aviationstack, RapidAPI Booking via cURL).</li>
       </ul>
     </div>
     <div class="cv-proj">
       <div class="cv-row-head">
-        <span class="cv-row-title">Transformasi Digital SiTani — Sistem Digital Pertanian Desa Sidosari</span>
-        <span class="cv-row-meta">Studi Kasus Akademik</span>
+        <span class="cv-row-title">Manajemen Layanan TI (ITIL v3) pada Kulino &amp; Studi Kasus Harbolnas</span>
+        <span class="cv-row-meta">Studi Kasus ITSM</span>
       </div>
       <ul>
-        <li>Menganalisis lingkungan dan model bisnis dengan <strong>PESTEL, Porter’s Five Forces, dan Business Model Canvas</strong>; menyusun prioritas fitur berbasis <strong>RICE &amp; MoSCoW</strong>, <em>roadmap</em> tiga horizon, dan rencana perubahan <strong>Kotter 8 Langkah</strong>.</li>
+        <li>Menyusun matriks <em>Incident &amp; Problem Management</em>, eskalasi bertingkat (<strong>L1–L3</strong>), <strong>CSI Register</strong>, evaluasi SLA, dan siklus perbaikan berkelanjutan (<strong>PDCA</strong>).</li>
       </ul>
     </div>
     <div class="cv-proj">
       <div class="cv-row-head">
-        <span class="cv-row-title">Manajemen Layanan TI (ITIL v3) pada Kulino, E-Learning UDINUS</span>
-        <span class="cv-row-meta">Studi Kasus Akademik</span>
+        <span class="cv-row-title">Aplikasi Inventaris Barang (PHP PDO) &amp; Live Search Mahasiswa (AJAX/MVC)</span>
+        <span class="cv-row-meta">github.com/ellcodegh</span>
       </div>
       <ul>
-        <li>Menyusun matriks <em>Incident &amp; Problem Management</em>, <em>flowchart</em> eskalasi bertingkat (<strong>L1–L3</strong>), <strong>CSI Register</strong>, dan laporan siklus perbaikan berkelanjutan (<strong>PDCA</strong>).</li>
-      </ul>
-    </div>
-    <div class="cv-proj">
-      <div class="cv-row-head">
-        <span class="cv-row-title">SaveBite — Aplikasi Marketplace Anti Food Waste</span>
-        <span class="cv-row-meta">Proyek Pengembangan (Sedang Berjalan)</span>
-      </div>
-      <ul>
-        <li>Merancang dan mengembangkan platform marketplace yang menghubungkan toko <em>bakery</em> dengan konsumen untuk menjual roti sisa layak konsumsi sebagai <strong>Mystery Box</strong> berdiskon menjelang tutup dengan alur pemesanan, pembayaran online, dan jadwal pengambilan di toko.</li>
-      </ul>
-    </div>
-    <div class="cv-proj">
-      <div class="cv-row-head">
-        <span class="cv-row-title">VyanTravel — Aplikasi Web E-Travel</span>
-        <span class="cv-row-meta">Proyek Pengembangan Web</span>
-      </div>
-      <ul>
-        <li>Membangun aplikasi web e-travel dengan <strong>PHP Native (arsitektur MVC &amp; PDO)</strong>, autentikasi <strong>bcrypt</strong>, <strong>Role-Based Access Control (RBAC)</strong>, pembuatan e-ticket PDF, serta integrasi <strong>API OpenWeatherMap</strong> via cURL.</li>
+        <li>Membangun aplikasi inventaris PDO dengan auto-thumbnail GD (<code>projekInventaris</code>) serta aplikasi data mahasiswa MVC dengan <em>live search</em> AJAX dan ekspor Excel/PDF (<code>ajaxkampus</code>).</li>
       </ul>
     </div>
   </div>
   <div class="cv-sec">
     <h2>Kompetensi Inti</h2>
     <ul>
-      <li><strong>Analisis &amp; Perencanaan Strategis TI:</strong> SWOT, PESTEL, Porter’s Five Forces, Value Chain, Balanced Scorecard, McFarlan Strategic Grid, Business Model Canvas, RICE, MoSCoW, Kotter 8 Langkah.</li>
-      <li><strong>Pemodelan Proses &amp; Manajemen Layanan TI:</strong> Document Flowchart, DFD Level 0/1, IPO Chart, Decision Table, Pengendalian Internal, ITIL v3, Incident &amp; Problem Management, SLA, CSI Register, PDCA.</li>
-      <li><strong>Pengembangan Web, UI/UX &amp; Alat:</strong> PHP Native (MVC), PDO, MySQL, JavaScript, Bootstrap 5, bcrypt &amp; RBAC, cURL API, Prototyping UI/UX, Excel, Word, PowerPoint, Draw.io, Figma, VS Code, Git &amp; GitHub.</li>
+      <li><strong>AI Automation &amp; Data Analytics:</strong> Python (Standard Library, <code>unittest</code>), Gemini API (JSON Output), Data Mining (Data Visualization, Pattern Discovery, Cluster Analysis, Text Mining &amp; Retrieval), IBM AI Foundations, Microsoft Excel.</li>
+      <li><strong>Pengembangan, API &amp; Basis Data:</strong> Integrasi REST API (cURL), MySQL, PDO, PHP Native (MVC), JavaScript, AJAX, Bootstrap 5, Autentikasi &amp; RBAC, Git &amp; GitHub, VS Code.</li>
+      <li><strong>IT Support, Layanan &amp; Proses TI:</strong> ITIL v3, Incident &amp; Problem Management, Eskalasi L1–L3, SLA, PDCA, Decision Table, Flowchart, DFD, Prototyping UI/UX (Figma, Draw.io).</li>
     </ul>
   </div>
   <div class="cv-sec">
     <h2>Sertifikasi Coursera (28 Sertifikat Terverifikasi)</h2>
     <ul>
-      <li><a href="https://coursera.org/share/4868eb7c46d776e3a7b9f014f5424afc"><strong>CISA: Certified Information Systems Auditor Specialization</strong></a> (Packt — kursus persiapan CISA: audit &amp; tata kelola SI, manajemen TI, akuisisi sistem, resiliensi operasi, proteksi aset informasi; 6 sertifikat).</li>
-      <li><a href="https://coursera.org/share/cc2d4c1221d4ed992d7c2b68741f8558"><strong>Enterprise Data Integration, Governance &amp; Architecture</strong></a> (SkillUp — integrasi/migrasi data, privasi, GRC, arsitektur data; 4 sertifikat).</li>
-      <li><strong>Lainnya:</strong> <a href="https://coursera.org/share/70bbcc51b0914b9642d3d872bd435623">CISSP Specialization</a> (Infosec, kursus persiapan 8 domain) · <a href="https://coursera.org/share/67a938051c657e19ae6e1c92d7861a72">Data Mining Specialization</a> (Univ. of Illinois, 7 sertifikat) · <a href="https://coursera.org/share/8cdac4625560971976b786b80347f572">Enterprise Systems</a> (Univ. of Minnesota) · <a href="https://coursera.org/share/22b581ef58a426e4f4476fe7ad96c30e">AI Foundations</a> (IBM).</li>
+      <li><a href="https://coursera.org/share/67a938051c657e19ae6e1c92d7861a72"><strong>Data Mining Specialization</strong></a> (Univ. of Illinois — 7 sertifikat): Data Visualization, Text Retrieval &amp; Search Engines, Text Mining &amp; Analytics, Pattern Discovery, Cluster Analysis, Data Mining Project.</li>
+      <li><a href="https://coursera.org/share/22b581ef58a426e4f4476fe7ad96c30e"><strong>AI Foundations: How Artificial Intelligence Works</strong></a> (IBM — 1 sertifikat) · <a href="https://coursera.org/share/cc2d4c1221d4ed992d7c2b68741f8558"><strong>Enterprise Data Integration, Governance &amp; Architecture</strong></a> (SkillUp — 4 sertifikat).</li>
+      <li><strong>Tata Kelola &amp; Keamanan:</strong> <a href="https://coursera.org/share/4868eb7c46d776e3a7b9f014f5424afc">CISA Preparation</a> (Packt — 6 sertifikat) · <a href="https://coursera.org/share/70bbcc51b0914b9642d3d872bd435623">CISSP Specialization</a> (Infosec — 9 sertifikat) · <a href="https://coursera.org/share/8cdac4625560971976b786b80347f572">Enterprise Systems</a> (Univ. of Minnesota).</li>
     </ul>
   </div>
   <div class="cv-sec">
@@ -2833,7 +2853,9 @@ document.documentElement.classList.add('js');
       b.classList.toggle('active', b.dataset.k === key);
     });
     cards.forEach(function (c) {
-      c.classList.toggle('hidden', key !== 'all' && c.dataset.k !== key);
+      var hide = key !== 'all' && c.dataset.k !== key;
+      c.classList.toggle('hidden', hide);
+      if (!hide) c.classList.add('in');
     });
   }
 
@@ -2858,6 +2880,8 @@ document.documentElement.classList.add('js');
   var mTitle = document.getElementById('modalTitle');
   var mDesc = document.getElementById('modalDesc');
   var mChips = document.getElementById('modalChips');
+  var mActions = document.getElementById('modalActions');
+  var mLink = document.getElementById('modalLink');
 
   function openModal(card) {
     mTag.textContent = card.dataset.idx + ' · ' + card.dataset.tag;
@@ -2870,6 +2894,15 @@ document.documentElement.classList.add('js');
       s.textContent = c.trim();
       mChips.appendChild(s);
     });
+    if (mActions && mLink) {
+      if (card.dataset.url) {
+        mLink.href = card.dataset.url;
+        mActions.classList.remove('hidden');
+      } else {
+        mLink.href = '#';
+        mActions.classList.add('hidden');
+      }
+    }
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
@@ -2956,7 +2989,7 @@ document.documentElement.classList.add('js');
 
   /* 13. Console Easter Egg */
   console.log(
-    '%c RAFAEL // RN-05 %c S1 Sistem Informasi UDINUS · IPK 3,62 · 28 Certs ',
+    '%c RAFAEL // RN-05 %c S1 Sistem Informasi UDINUS · IPK 3,62 · 10 Proyek · 28 Certs ',
     'background:#D2FF00;color:#111;font-weight:900;padding:6px 10px;border-radius:4px 0 0 4px;',
     'background:#141612;color:#F2F4EC;font-weight:600;padding:6px 10px;border-radius:0 4px 4px 0;'
   );
